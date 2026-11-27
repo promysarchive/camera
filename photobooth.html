@@ -601,7 +601,7 @@ Object.entries(faceImages).forEach(([name, img]) => {
 });
 
 let selectedFaceFilter = "none";
-let latestFace = null;
+let latestFaces = [];
 let faceLandmarker = null;
 
 document.querySelectorAll("[data-face]").forEach(button => {
@@ -629,7 +629,7 @@ async function setupFaceTracking() {
                     "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"
             },
             runningMode: "VIDEO",
-            numFaces: 1
+            numFaces: 6
         }
     );
 
@@ -718,25 +718,25 @@ function trackFace() {
 
         ctx.clearRect(0, 0, overlay.width, overlay.height);
 
-        latestFace = results.faceLandmarks?.[0] || null;
+        latestFaces = results.faceLandmarks || [];
 
-        if (latestFace) {
-            drawFilter(
-                ctx,
-                overlay.width,
-                overlay.height,
-                latestFace
-            );
-        }
+latestFaces.forEach(landmarks => {
+    drawFilter(
+        ctx,
+        overlay.width,
+        overlay.height,
+        landmarks
+    );
+});
     }
 
     requestAnimationFrame(trackFace);
 }
 
 window.drawPromysFaceFilter = function(context, width, height) {
-    if (latestFace) {
-        drawFilter(context, width, height, latestFace);
-    }
+    latestFaces.forEach(landmarks => {
+        drawFilter(context, width, height, landmarks);
+    });
 };
 
 setupFaceTracking();
