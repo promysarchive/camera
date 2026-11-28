@@ -641,8 +641,37 @@ context.restore();
     );
 }
 
+// REALISTIC NIGHT-VISION: green phosphor, sensor noise and scanlines.
+if (selectedFilter === "nightshot") {
+    const frame = context.getImageData(0, 0, canvas.width, canvas.height);
+    const data = frame.data;
+
+    for (let i = 0; i < data.length; i += 4) {
+        const rawAverage = (data[i] + data[i + 1] + data[i + 2]) / 3;
+        const average = Math.max(0, Math.min(255, (rawAverage - 128) * 1.4 + 128));
+
+        // Slightly softer phosphor green, with a touch of neutral detail.
+        data[i] = Math.min(255, average * 0.16);
+        data[i + 1] = Math.min(255, average * 1.48);
+        data[i + 2] = Math.min(255, average * 0.14);
+
+        const noise = (Math.random() - 0.5) * 38;
+        data[i + 1] = Math.max(0, Math.min(255, data[i + 1] + noise));
+    }
+
+    // Darken every second scanline in the green phosphor channel.
+    for (let y = 0; y < canvas.height; y += 2) {
+        for (let x = 0; x < canvas.width; x++) {
+            const index = (y * canvas.width + x) * 4;
+            data[index + 1] *= 0.7;
+        }
+    }
+
+    context.putImageData(frame, 0, 0);
+}
+
 // FILM / DIGITAL CAMERA TEXTURE ON THE SAVED PHOTO
-if (["analogue", "afterhours", "nightshot"].includes(selectedFilter)) {
+if (["analogue", "afterhours"].includes(selectedFilter)) {
     const imageData = context.getImageData(
         0, 0, canvas.width, canvas.height
     );
@@ -650,7 +679,6 @@ if (["analogue", "afterhours", "nightshot"].includes(selectedFilter)) {
 
     let grainStrength = 22;
     if (selectedFilter === "afterhours") grainStrength = 24;
-    if (selectedFilter === "nightshot") grainStrength = 68;
 
     for (let i = 0; i < pixels.length; i += 4) {
         const grain = (Math.random() - 0.5) * grainStrength;
@@ -661,7 +689,7 @@ if (["analogue", "afterhours", "nightshot"].includes(selectedFilter)) {
         if (selectedFilter === "webcam") {
             redNoise += (Math.random() - 0.5) * 24;
             blueNoise += (Math.random() - 0.5) * 30;
-        } else if (selectedFilter === "nightshot") {
+        } else if (false) {
             redNoise *= 0.55;
             greenNoise += (Math.random() - 0.5) * 18;
             blueNoise *= 0.65;
@@ -674,27 +702,6 @@ if (["analogue", "afterhours", "nightshot"].includes(selectedFilter)) {
 
     context.putImageData(imageData, 0, 0);
 
-    // Older low-resolution sensor feel on saved digital-camera photos.
-    if (selectedFilter === "nightshot") {
-        const smallCanvas = document.createElement("canvas");
-        const smallContext = smallCanvas.getContext("2d");
-        const scale = 0.55;
-
-        smallCanvas.width = Math.max(1, Math.round(canvas.width * scale));
-        smallCanvas.height = Math.max(1, Math.round(canvas.height * scale));
-
-        smallContext.drawImage(canvas, 0, 0, smallCanvas.width, smallCanvas.height);
-
-        context.save();
-        context.imageSmoothingEnabled = false;
-        context.clearRect(0, 0, canvas.width, canvas.height);
-        context.drawImage(
-            smallCanvas,
-            0, 0, smallCanvas.width, smallCanvas.height,
-            0, 0, canvas.width, canvas.height
-        );
-        context.restore();
-    }
 }
 
 photos.push(canvas.toDataURL("image/png"));
@@ -800,7 +807,7 @@ const filters = {
     black: "grayscale(1) contrast(1.15)",
     analogue: "sepia(0.75) saturate(0.55) contrast(1.25) brightness(0.9) grayscale(0.2)",
     afterhours: "sepia(0.42) saturate(2.45) contrast(1.10) brightness(1.22) hue-rotate(-5deg)",
-    nightshot: "sepia(0.12) saturate(1.9) contrast(1.18) brightness(1.38) hue-rotate(62deg)"
+    nightshot: "grayscale(1) sepia(1) saturate(3.6) hue-rotate(65deg) contrast(1.45) brightness(1.08)"
 };
 
 let selectedFilter = "original";
