@@ -314,6 +314,20 @@ color:black;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
     mix-blend-mode: soft-light;
 }
+
+/* REFERENCE-INSPIRED CAMERA TEXTURES */
+.camera-frame.afterhours-look::after,
+.camera-frame.nightshot-look::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+    mix-blend-mode: soft-light;
+}
+.camera-frame.afterhours-look::after { opacity: .24; }
+.camera-frame.nightshot-look::after { opacity: .62; }
+
     #faceOverlay {
     position: absolute;
     inset: 0;
@@ -473,6 +487,8 @@ color:black;
             <button class="filter-btn" data-filter="pink">PINK</button>
             <button class="filter-btn" data-filter="black">B&W</button>
             <button class="filter-btn" data-filter="analogue">ANALOGUE</button>
+<button class="filter-btn" data-filter="afterhours">AFTER HOURS</button>
+            <button class="filter-btn" data-filter="nightshot">NIGHTSHOT</button>
         </div>
     </div>
 
@@ -615,6 +631,8 @@ context.drawImage(
 context.filter = "none";
 
 context.restore();
+
+
     if (window.drawPromysFaceFilter) {
     window.drawPromysFaceFilter(
         context,
@@ -623,23 +641,60 @@ context.restore();
     );
 }
 
-// ANALOGUE FILM GRAIN
-if (selectedFilter === "analogue") {
+// FILM / DIGITAL CAMERA TEXTURE ON THE SAVED PHOTO
+if (["analogue", "afterhours", "nightshot"].includes(selectedFilter)) {
     const imageData = context.getImageData(
         0, 0, canvas.width, canvas.height
     );
-
     const pixels = imageData.data;
 
-    for (let i = 0; i < pixels.length; i += 4) {
-        const grain = (Math.random() - 0.5) * 22;
+    let grainStrength = 22;
+    if (selectedFilter === "afterhours") grainStrength = 24;
+    if (selectedFilter === "nightshot") grainStrength = 68;
 
-        pixels[i] += grain;
-        pixels[i + 1] += grain;
-        pixels[i + 2] += grain;
+    for (let i = 0; i < pixels.length; i += 4) {
+        const grain = (Math.random() - 0.5) * grainStrength;
+        let redNoise = grain;
+        let greenNoise = grain;
+        let blueNoise = grain;
+
+        if (selectedFilter === "webcam") {
+            redNoise += (Math.random() - 0.5) * 24;
+            blueNoise += (Math.random() - 0.5) * 30;
+        } else if (selectedFilter === "nightshot") {
+            redNoise *= 0.55;
+            greenNoise += (Math.random() - 0.5) * 18;
+            blueNoise *= 0.65;
+        }
+
+        pixels[i] = Math.max(0, Math.min(255, pixels[i] + redNoise));
+        pixels[i + 1] = Math.max(0, Math.min(255, pixels[i + 1] + greenNoise));
+        pixels[i + 2] = Math.max(0, Math.min(255, pixels[i + 2] + blueNoise));
     }
 
     context.putImageData(imageData, 0, 0);
+
+    // Older low-resolution sensor feel on saved digital-camera photos.
+    if (selectedFilter === "nightshot") {
+        const smallCanvas = document.createElement("canvas");
+        const smallContext = smallCanvas.getContext("2d");
+        const scale = 0.55;
+
+        smallCanvas.width = Math.max(1, Math.round(canvas.width * scale));
+        smallCanvas.height = Math.max(1, Math.round(canvas.height * scale));
+
+        smallContext.drawImage(canvas, 0, 0, smallCanvas.width, smallCanvas.height);
+
+        context.save();
+        context.imageSmoothingEnabled = false;
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(
+            smallCanvas,
+            0, 0, smallCanvas.width, smallCanvas.height,
+            0, 0, canvas.width, canvas.height
+        );
+        context.restore();
+    }
 }
 
 photos.push(canvas.toDataURL("image/png"));
@@ -743,7 +798,9 @@ const filters = {
     y2k: "saturate(1.4) sepia(0.12) contrast(1.08) brightness(1.3)",
     pink: "saturate(1.3) sepia(0.08) hue-rotate(320deg) brightness(1.15)",
     black: "grayscale(1) contrast(1.15)",
-    analogue: "sepia(0.75) saturate(0.55) contrast(1.25) brightness(0.9) grayscale(0.2)"
+    analogue: "sepia(0.75) saturate(0.55) contrast(1.25) brightness(0.9) grayscale(0.2)",
+    afterhours: "sepia(0.42) saturate(2.45) contrast(1.10) brightness(1.22) hue-rotate(-5deg)",
+    nightshot: "sepia(0.12) saturate(1.9) contrast(1.18) brightness(1.38) hue-rotate(62deg)"
 };
 
 let selectedFilter = "original";
@@ -762,6 +819,10 @@ document.querySelector(".camera-frame").classList.toggle(
     "analogue-grain",
     selectedFilter === "analogue"
 );
+
+const frame = document.querySelector(".camera-frame");
+frame.classList.toggle("afterhours-look", selectedFilter === "afterhours");
+frame.classList.toggle("nightshot-look", selectedFilter === "nightshot");
 
         filterButtons.forEach(btn => btn.classList.remove("active"));
         this.classList.add("active");
