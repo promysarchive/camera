@@ -229,31 +229,71 @@ color:black;
     gap:20px;
 }
 
+/* PROMYS FILTER SELECTION */
 .filter-options {
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: 8px;
     flex-wrap: wrap;
+    width: 100%;
+}
+
+.control-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+}
+
+.control-label {
+    color: #777;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    align-self: flex-start;
+    margin-bottom: 2px;
 }
 
 .filter-btn {
-    margin-top: 0;
-    padding: 9px 12px;
-    font-size: 10px;
-    letter-spacing: 1px;
-    border: 1px solid #555;
+    margin: 0;
+    padding: 11px 15px;
+    min-height: 38px;
+    background: transparent;
+    border: 1px solid #444;
+    border-radius: 4px;
     color: #aaa;
-}
-
-.filter-btn.active {
-    background: white;
-    color: black;
-    border-color: white;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease;
 }
 
 .filter-btn:hover {
-    background: white;
-    color: black;
+    background: #252525;
+    color: white;
+    border-color: #888;
+}
+
+.filter-btn.active {
+    background: #f2f0e9;
+    color: #111;
+    border-color: #f2f0e9;
+}
+
+.layout-options .filter-btn {
+    flex: 1;
+    max-width: 180px;
+}
+
+.filter-selection .filter-btn,
+.face-filters .filter-btn {
+    flex: 1 1 auto;
 }
 
 .camera-frame.y2k-grain::after {
@@ -328,10 +368,24 @@ color:black;
         gap: 7px;
     }
 
+    .control-group {
+        gap: 8px;
+    }
+
+    .control-label {
+        font-size: 9px;
+    }
+
     .filter-btn {
-        padding: 10px 9px;
+        padding: 11px 10px;
+        min-height: 40px;
         font-size: 9px;
         letter-spacing: 0.5px;
+    }
+
+    .filter-selection .filter-btn,
+    .face-filters .filter-btn {
+        flex: 1 1 28%;
     }
 
     #snap {
@@ -394,28 +448,44 @@ color:black;
         <div id="flash" class="flash"></div>
     </div>
       
-    <div class="filter-options layout-options">
-        <button class="filter-btn active" data-layout="vertical">
-            VERTICAL
-        </button>
-        <button class="filter-btn" data-layout="grid">
-            2 × 2 GRID
-        </button>
+    <!-- 01 / FORMAT -->
+    <div class="control-group">
+        <span class="control-label">01 / FORMAT</span>
+
+        <div class="filter-options layout-options">
+            <button class="filter-btn active" data-layout="vertical">
+                VERTICAL
+            </button>
+
+            <button class="filter-btn" data-layout="grid">
+                2 × 2 GRID
+            </button>
+        </div>
     </div>
-      
-    <div class="filter-options">
-        <button class="filter-btn active" data-filter="original">♡ ORIGINAL</button>
-        <button class="filter-btn" data-filter="y2k">♡ Y2K</button>
-        <button class="filter-btn" data-filter="pink">♡ PINK</button>
-        <button class="filter-btn" data-filter="black">♡ B&W</button>
-        <button class="filter-btn" data-filter="analogue">♡ ANALOGUE</button>
+
+    <!-- 02 / FILTER -->
+    <div class="control-group">
+        <span class="control-label">02 / FILTER</span>
+
+        <div class="filter-options filter-selection">
+            <button class="filter-btn active" data-filter="original">ORIGINAL</button>
+            <button class="filter-btn" data-filter="y2k">Y2K</button>
+            <button class="filter-btn" data-filter="pink">PINK</button>
+            <button class="filter-btn" data-filter="black">B&W</button>
+            <button class="filter-btn" data-filter="analogue">ANALOGUE</button>
+        </div>
     </div>
-      
-    <div class="filter-options face-filters">
-        <button class="filter-btn active" data-face="none">NO FILTER</button>
-        <button class="filter-btn" data-face="headhearts">♡ HEARTS</button>
-        <button class="filter-btn" data-face="cat">♡ CAT</button>
-        <button class="filter-btn" data-face="moustache">♡ MOUSTACHE</button>
+
+    <!-- 03 / EXTRAS -->
+    <div class="control-group">
+        <span class="control-label">03 / EXTRAS</span>
+
+        <div class="filter-options face-filters">
+            <button class="filter-btn active" data-face="none">NONE</button>
+            <button class="filter-btn" data-face="headhearts">♡ HEARTS</button>
+            <button class="filter-btn" data-face="cat">CAT</button>
+            <button class="filter-btn" data-face="moustache">MOUSTACHE</button>
+        </div>
     </div>
 
     <button id="snap">TAKE PHOTO</button>
@@ -647,7 +717,7 @@ document.getElementById("countdown").style.display = "none";
 });
 
 const video = document.getElementById("camera");
-const filterButtons = document.querySelectorAll(".filter-btn");
+const filterButtons = document.querySelectorAll("[data-filter]");
 
 const filters = {
     original: "none",
