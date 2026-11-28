@@ -89,6 +89,17 @@
       flex-wrap: wrap;
     }
 
+   /* FOOTER */
+    footer {
+      border-top: 1px solid #222;
+      padding: 30px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
     .footer-brand {
       font-size: 11px;
       letter-spacing: 2px;
@@ -113,7 +124,45 @@
       width: 100%;
       margin-top: 10px;
     }
-        }
+
+    /* MOBILE */
+    @media (max-width: 600px) {
+      .topbar {
+        padding: 20px 5%;
+        align-items: flex-start;
+        gap: 18px;
+        flex-direction: column;
+      }
+
+      .nav {
+        gap: 16px;
+      }
+
+      .nav a {
+        font-size: 10px;
+      }
+
+      .container {
+        margin: 55px auto;
+      }
+
+      .updated {
+        margin-bottom: 35px;
+      }
+
+      .section {
+        padding: 24px 0;
+      }
+
+      footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .copyright {
+        margin-top: 0;
+      }
+    }
     </style>
 </head>
 
