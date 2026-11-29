@@ -1,0 +1,956 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE DESKTOP — PROMYS</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif;overflow:hidden}
+
+/* WEBSITE HEADER */
+.topbar{
+height:65px;width:100%;display:flex;align-items:center;
+justify-content:space-between;padding:0 40px;
+border-bottom:1px solid #333;position:relative;
+z-index:10000;background:#000
+}
+.brand{color:white;font-size:18px;font-weight:bold;text-decoration:none;letter-spacing:1px}
+.top-links{display:flex;gap:28px}
+.top-links a{color:white;text-decoration:none;font-size:10px;letter-spacing:1px}
+.top-links a:hover{opacity:.5}
+
+/* DESKTOP */
+.desktop{
+height:calc(100dvh - 65px);position:relative;overflow:hidden;
+background:#090909;
+background-image:radial-gradient(#292929 .6px,transparent .6px);
+background-size:24px 24px
+}
+.desktop-icons{
+position:absolute;top:22px;left:20px;
+display:grid;grid-template-columns:repeat(3,85px);
+gap:12px 8px;z-index:2
+}
+.desktop-icon{
+width:85px;min-height:78px;padding:8px 4px;
+border:1px solid transparent;background:transparent;
+color:white;font-family:inherit;cursor:pointer;
+display:flex;flex-direction:column;align-items:center;
+justify-content:center;gap:8px
+}
+.desktop-icon:hover,.desktop-icon:focus-visible{
+background:#ffffff12;border-color:#ffffff55;outline:none
+}
+.symbol{font-size:27px;line-height:1}
+.desktop-icon span:last-child{font-size:10px;text-align:center}
+
+/* STICKY NOTE */
+.sticky-note{
+position:absolute;right:45px;top:40px;width:185px;
+background:#171717;border:1px solid #555;padding:15px;
+transform:rotate(2deg);z-index:1
+}
+.sticky-note small{font-size:9px;color:#888;letter-spacing:1px}
+.sticky-note p{font-size:12px;line-height:1.6;margin-bottom:0}
+
+/* DESKTOP WIDGETS */
+.desktop-widget{
+position:absolute;right:45px;bottom:75px;
+width:185px;border:1px solid #444;background:#101010;
+padding:13px;z-index:1
+}
+.desktop-widget .date{font-size:10px;color:#999}
+.desktop-widget .time{font-size:30px;margin:7px 0}
+.desktop-widget .status{font-size:9px;color:#888}
+
+/* WINDOWS */
+.window{
+position:absolute;top:100px;left:170px;
+width:min(720px,calc(100% - 190px));
+height:min(510px,calc(100% - 135px));
+min-width:280px;min-height:200px;
+background:#080808;border:1px solid #777;
+display:none;flex-direction:column;z-index:10;
+box-shadow:0 15px 50px #000b
+}
+.window.active{display:flex}
+.window.maximized{
+top:8px!important;left:8px!important;
+width:calc(100% - 16px)!important;
+height:calc(100% - 58px)!important
+}
+.window-bar{
+height:38px;flex-shrink:0;background:#171717;
+border-bottom:1px solid #555;display:flex;
+align-items:center;justify-content:space-between;
+padding:0 12px;cursor:grab;user-select:none;
+touch-action:none
+}
+.window-bar:active{cursor:grabbing}
+.window-title{font-size:11px;letter-spacing:1px}
+.window-controls{display:flex;gap:15px}
+.window-controls button{
+background:none;border:none;color:white;
+font-size:15px;cursor:pointer
+}
+.window-controls button:hover{opacity:.5}
+.window-content{flex:1;min-height:0;overflow:auto}
+
+/* SHARED BUTTONS */
+.action-button{
+background:#171717;border:1px solid #555;color:white;
+padding:9px 13px;font-size:11px;cursor:pointer
+}
+.action-button:hover{background:#333}
+input,textarea{
+font-family:Arial,sans-serif;background:#080808;
+border:1px solid #444;color:white;padding:9px
+}
+
+/* PROMYS APP */
+.app-toolbar{
+display:flex;align-items:center;gap:7px;padding:9px;
+background:#111;border-bottom:1px solid #444
+}
+.app-toolbar button{
+color:white;background:#222;border:1px solid #555;
+padding:7px 10px;font-size:11px;cursor:pointer
+}
+.app-address{flex:1;min-width:0;font-size:11px}
+.app-frame-wrap{height:calc(100% - 40px);min-height:0}
+.app-frame{width:100%;height:100%;border:0;background:#000}
+
+/* FILE EXPLORER */
+.files-layout{display:flex;height:100%}
+.files-sidebar{
+width:145px;flex-shrink:0;padding:15px 10px;
+border-right:1px solid #333;font-size:11px;color:#999
+}
+.files-sidebar p{padding:9px;cursor:pointer}
+.files-sidebar p:hover{background:#222;color:white}
+.files-main{padding:20px;flex:1}
+.file-grid{
+display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));
+gap:14px
+}
+.file-item{
+color:white;background:none;border:1px solid transparent;
+padding:12px 5px;cursor:pointer;display:flex;
+flex-direction:column;align-items:center;gap:9px;font-size:10px
+}
+.file-item:hover{border-color:#555;background:#ffffff0c}
+.file-item span:first-child{font-size:27px}
+.file-preview{padding:25px;font-size:12px;line-height:1.8}
+
+/* CALCULATOR */
+.calculator{width:260px;margin:25px auto}
+.calc-display{
+width:100%;height:60px;text-align:right;
+font-size:23px;margin-bottom:10px
+}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.calc-grid button{
+height:48px;background:#181818;border:1px solid #444;
+color:white;font-size:16px;cursor:pointer
+}
+.calc-grid button:hover{background:#444}
+
+/* MUSIC PLAYER */
+.music-player{
+max-width:370px;margin:45px auto;padding:20px;
+text-align:center;border:1px solid #444
+}
+.album-art{
+width:170px;height:170px;margin:0 auto 20px;
+border:1px solid #555;background:#111;
+display:flex;align-items:center;justify-content:center;
+font-size:48px
+}
+.track-title{font-size:14px;margin-bottom:6px}
+.track-artist{font-size:11px;color:#888}
+.music-controls{display:flex;justify-content:center;gap:15px;margin-top:20px}
+.music-controls button{
+background:none;border:1px solid #555;color:white;
+padding:10px 15px;cursor:pointer
+}
+
+/* CALENDAR */
+.calendar{padding:22px;max-width:360px;margin:auto}
+.calendar h2{font-size:16px;font-weight:normal}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.calendar-grid div{
+text-align:center;padding:9px 0;font-size:11px
+}
+.calendar-grid .weekday{color:#777}
+.calendar-grid .today{border:1px solid white}
+
+/* NOTES */
+.note-content{padding:30px;font-size:13px;line-height:1.8}
+.note-content h2{font-size:18px;font-weight:normal}
+.note-content p{color:#ccc}
+
+/* BIN */
+.empty-bin{text-align:center;padding:70px 20px;color:#888;font-size:12px}
+
+/* TASKBAR */
+.taskbar{
+position:absolute;bottom:0;left:0;right:0;height:42px;
+background:#111;border-top:1px solid #444;
+display:flex;align-items:center;justify-content:space-between;
+padding:0 12px;z-index:9000
+}
+.taskbar-left{display:flex;align-items:center;gap:7px}
+.start-button,.task-button{
+height:28px;padding:0 11px;background:#222;
+border:1px solid #444;color:white;font-size:10px;cursor:pointer
+}
+.taskbar-right{font-size:10px;color:#aaa}
+#task-buttons{display:flex;gap:5px}
+
+/* START MENU */
+.start-menu{
+display:none;position:absolute;bottom:47px;left:10px;
+width:220px;background:#111;border:1px solid #666;
+padding:12px;z-index:9500
+}
+.start-menu.open{display:block}
+.start-menu button{
+display:block;width:100%;text-align:left;padding:12px;
+background:none;border:none;color:white;font-size:12px;cursor:pointer
+}
+.start-menu button:hover{background:#333}
+
+/* NOTIFICATIONS */
+.notification{
+position:absolute;right:20px;bottom:60px;
+width:235px;padding:14px;background:#171717;
+border:1px solid #777;z-index:8000;
+font-size:11px;line-height:1.6;
+display:none
+}
+.notification.show{display:block}
+.notification strong{display:block;margin-bottom:5px}
+
+/* RESPONSIVE */
+@media(max-width:650px){
+.topbar{padding:0 16px}
+.top-links{gap:12px}
+.top-links a{font-size:8px}
+.desktop-icons{
+left:8px;top:15px;grid-template-columns:repeat(3,70px);
+gap:8px 3px
+}
+.desktop-icon{width:70px;min-height:68px}
+.sticky-note{right:12px;top:200px;width:145px}
+.desktop-widget{right:12px;bottom:60px;width:145px}
+.window{
+left:5px!important;top:95px!important;
+width:calc(100% - 10px)!important;
+height:calc(100% - 155px)!important;
+min-width:0
+}
+.window.maximized{
+top:5px!important;left:5px!important;
+width:calc(100% - 10px)!important;
+height:calc(100% - 55px)!important
+}
+.files-sidebar{width:90px;padding:8px 4px}
+.files-main{padding:12px}
+.taskbar{padding:0 7px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a href="https://promys.co.uk" class="brand">PROMYS</a>
+  <nav class="top-links">
+    <a href="https://promys.co.uk/">HOME</a>
+    <a href="https://promys.co.uk/photobooth">PHOTOBOOTH</a>
+    <a href="https://promys.co.uk/unsaid">UNSAID</a>
+    <a href="https://promys.co.uk/archive">ARCHIVE</a>
+  </nav>
+</header>
+
+<main class="desktop" id="desktop">
+
+  <!-- DESKTOP ICONS -->
+  <div class="desktop-icons">
+
+    <button class="desktop-icon" onclick="openWindow('promys')">
+      <span class="symbol">◈</span><span>PROMYS</span>
+    </button>
+
+    <button class="desktop-icon" onclick="openWindow('files')">
+      <span class="symbol">▤</span><span>MY FILES</span>
+    </button>
+
+    <button class="desktop-icon" onclick="openWindow('browser')">
+      <span class="symbol">◎</span><span>BROWSER</span>
+    </button>
+
+    <button class="desktop-icon" onclick="openWindow('calculator')">
+      <span class="symbol">▦</span><span>CALCULATOR</span>
+    </button>
+
+    <button class="desktop-icon" onclick="openWindow('music')">
+      <span class="symbol">♫</span><span>MUSIC</span>
+    </button>
+
+    <button class="desktop-icon" onclick="openWindow('calendar')">
+      <span class="symbol">▣</span><span>CALENDAR</span>
+    </button>
+
+    <button class="desktop-icon" onclick="openWindow('notes')">
+      <span class="symbol">▧</span><span>NOTES</span>
+    </button>
+
+    <button class="desktop-icon" onclick="openWindow('bin')">
+      <span class="symbol">▨</span><span>RECYCLE BIN</span>
+    </button>
+
+  </div>
+
+  <!-- STICKY NOTE -->
+  <div class="sticky-note">
+    <small>STICKY NOTE — 001</small>
+    <p>don't forget to call back.<br><br>also where did i put that file?</p>
+  </div>
+
+  <!-- DESKTOP CLOCK WIDGET -->
+  <div class="desktop-widget">
+    <div class="date" id="desktop-date"></div>
+    <div class="time" id="desktop-time">00:00</div>
+    <div class="status">SYSTEM ONLINE</div>
+  </div>
+
+  <!-- PROMYS APP -->
+  <section class="window" id="promys">
+    <div class="window-bar">
+      <span class="window-title">◈ PROMYS APP</span>
+      <div class="window-controls">
+        <button onclick="minimizeWindow('promys')">−</button>
+        <button onclick="maximizeWindow('promys')">□</button>
+        <button onclick="closeWindow('promys')">×</button>
+      </div>
+    </div>
+    <div class="window-content">
+      <div class="app-toolbar">
+        <button onclick="appBack()">←</button>
+        <button onclick="appForward()">→</button>
+        <button onclick="appHome()">⌂</button>
+        <input class="app-address" id="app-address" value="https://promys.co.uk">
+        <button onclick="appGo()">↵</button>
+      </div>
+      <div class="app-frame-wrap">
+        <iframe class="app-frame" id="app-frame" title="PROMYS app"
+        src="https://promys.co.uk"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILE EXPLORER -->
+  <section class="window" id="files">
+    <div class="window-bar">
+      <span class="window-title">MY FILES</span>
+      <div class="window-controls">
+        <button onclick="minimizeWindow('files')">−</button>
+        <button onclick="maximizeWindow('files')">□</button>
+        <button onclick="closeWindow('files')">×</button>
+      </div>
+    </div>
+    <div class="window-content">
+      <div class="files-layout">
+        <aside class="files-sidebar">
+          <p onclick="showFolder('HOME')">HOME</p>
+          <p onclick="showFolder('DOCUMENTS')">DOCUMENTS</p>
+          <p onclick="showFolder('DOWNLOADS')">DOWNLOADS</p>
+          <p onclick="showFolder('PERSONAL')">PERSONAL</p>
+          <p onclick="showFolder('MISC')">MISC</p>
+        </aside>
+        <div class="files-main" id="files-main"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BROWSER -->
+  <section class="window" id="browser">
+    <div class="window-bar">
+      <span class="window-title">BROWSER</span>
+      <div class="window-controls">
+        <button onclick="minimizeWindow('browser')">−</button>
+        <button onclick="maximizeWindow('browser')">□</button>
+        <button onclick="closeWindow('browser')">×</button>
+      </div>
+    </div>
+    <div class="window-content">
+      <div class="app-toolbar">
+        <input class="app-address" id="browser-url" value="https://promys.co.uk">
+        <button onclick="navigateBrowser()">GO</button>
+      </div>
+      <iframe class="app-frame" id="browser-frame"
+      title="Browser" src="https://promys.co.uk"
+      style="height:calc(100% - 42px)"></iframe>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section class="window" id="calculator">
+    <div class="window-bar">
+      <span class="window-title">CALCULATOR</span>
+      <div class="window-controls">
+        <button onclick="minimizeWindow('calculator')">−</button>
+        <button onclick="maximizeWindow('calculator')">□</button>
+        <button onclick="closeWindow('calculator')">×</button>
+      </div>
+    </div>
+    <div class="window-content">
+      <div class="calculator">
+        <input class="calc-display" id="calc-display" value="0" readonly>
+        <div class="calc-grid">
+          <button onclick="calcClear()">AC</button>
+          <button onclick="calcAdd('/')">÷</button>
+          <button onclick="calcAdd('*')">×</button>
+          <button onclick="calcDelete()">⌫</button>
+          <button onclick="calcAdd('7')">7</button>
+          <button onclick="calcAdd('8')">8</button>
+          <button onclick="calcAdd('9')">9</button>
+          <button onclick="calcAdd('-')">−</button>
+          <button onclick="calcAdd('4')">4</button>
+          <button onclick="calcAdd('5')">5</button>
+          <button onclick="calcAdd('6')">6</button>
+          <button onclick="calcAdd('+')">+</button>
+          <button onclick="calcAdd('1')">1</button>
+          <button onclick="calcAdd('2')">2</button>
+          <button onclick="calcAdd('3')">3</button>
+          <button onclick="calcCalculate()" style="grid-row:span 2">=</button>
+          <button onclick="calcAdd('0')" style="grid-column:span 2">0</button>
+          <button onclick="calcAdd('.')">.</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MUSIC -->
+  <section class="window" id="music">
+    <div class="window-bar">
+      <span class="window-title">MUSIC PLAYER</span>
+      <div class="window-controls">
+        <button onclick="minimizeWindow('music')">−</button>
+        <button onclick="maximizeWindow('music')">□</button>
+        <button onclick="closeWindow('music')">×</button>
+      </div>
+    </div>
+    <div class="window-content">
+      <div class="music-player">
+        <div class="album-art">♫</div>
+        <div class="track-title" id="track-title">NO TRACK SELECTED</div>
+        <div class="track-artist" id="track-artist">PROMYS PLAYER</div>
+        <div style="margin-top:25px;font-size:10px;color:#777">
+          MUSIC LIBRARY
+        </div>
+        <div style="margin-top:12px;text-align:left">
+          <button class="action-button" style="width:100%;margin-bottom:6px"
+          onclick="selectTrack('Ambient 01','PROMYS')">01 — AMBIENT 01</button>
+          <button class="action-button" style="width:100%;margin-bottom:6px"
+          onclick="selectTrack('Late Night','PROMYS')">02 — LATE NIGHT</button>
+          <button class="action-button" style="width:100%"
+          onclick="selectTrack('Untitled','PROMYS')">03 — UNTITLED</button>
+        </div>
+        <p style="font-size:9px;color:#777;margin-top:18px">
+          TRACKS ARE CURRENTLY PLACEHOLDERS
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section class="window" id="calendar">
+    <div class="window-bar">
+      <span class="window-title">CALENDAR</span>
+      <div class="window-controls">
+        <button onclick="minimizeWindow('calendar')">−</button>
+        <button onclick="maximizeWindow('calendar')">□</button>
+        <button onclick="closeWindow('calendar')">×</button>
+      </div>
+    </div>
+    <div class="window-content">
+      <div class="calendar">
+        <h2 id="calendar-heading"></h2>
+        <div class="calendar-grid" id="calendar-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTES -->
+  <section class="window" id="notes">
+    <div class="window-bar">
+      <span class="window-title">NOTES</span>
+      <div class="window-controls">
+        <button onclick="minimizeWindow('notes')">−</button>
+        <button onclick="maximizeWindow('notes')">□</button>
+        <button onclick="closeWindow('notes')">×</button>
+      </div>
+    </div>
+    <div class="window-content note-content">
+      <h2>Untitled note</h2>
+      <textarea id="personal-note" rows="10"
+      style="width:100%;resize:vertical"
+      placeholder="Write something..."></textarea>
+      <p style="font-size:10px;color:#777">
+        Your note is saved in this browser only.
+      </p>
+    </div>
+  </section>
+
+  <!-- RECYCLE BIN -->
+  <section class="window" id="bin">
+    <div class="window-bar">
+      <span class="window-title">RECYCLE BIN</span>
+      <div class="window-controls">
+        <button onclick="minimizeWindow('bin')">−</button>
+        <button onclick="maximizeWindow('bin')">□</button>
+        <button onclick="closeWindow('bin')">×</button>
+      </div>
+    </div>
+    <div class="window-content">
+      <div class="empty-bin">
+        <div style="font-size:35px;margin-bottom:15px">▨</div>
+        Nothing here.
+        <br><br>
+        For now.
+      </div>
+    </div>
+  </section>
+
+  <!-- TASKBAR -->
+  <div class="taskbar">
+    <div class="taskbar-left">
+      <button class="start-button" onclick="toggleStart()">PROMYS</button>
+      <div id="task-buttons"></div>
+    </div>
+    <div class="taskbar-right" id="task-clock">00:00</div>
+  </div>
+
+  <!-- START MENU -->
+  <div class="start-menu" id="start-menu">
+    <div style="padding:12px;font-size:11px;letter-spacing:1px;border-bottom:1px solid #444">
+      PROMYS DESKTOP
+    </div>
+    <button onclick="startOpen('promys')">◈ &nbsp; PROMYS</button>
+    <button onclick="startOpen('files')">▤ &nbsp; MY FILES</button>
+    <button onclick="startOpen('browser')">◎ &nbsp; BROWSER</button>
+    <button onclick="startOpen('calculator')">▦ &nbsp; CALCULATOR</button>
+    <button onclick="startOpen('music')">♫ &nbsp; MUSIC</button>
+    <button onclick="startOpen('calendar')">▣ &nbsp; CALENDAR</button>
+  </div>
+
+  <!-- RANDOM NOTIFICATION -->
+  <div class="notification" id="notification">
+    <strong id="notification-title">SYSTEM MESSAGE</strong>
+    <span id="notification-text"></span>
+  </div>
+
+</main>
+
+<script>
+/* WINDOW MANAGEMENT */
+
+let highestZ = 20;
+
+function openWindow(id){
+  const win=document.getElementById(id);
+  win.classList.add('active');
+  win.style.zIndex=++highestZ;
+  updateTaskbar();
+}
+
+function closeWindow(id){
+  document.getElementById(id).classList.remove('active');
+  updateTaskbar();
+}
+
+function minimizeWindow(id){
+  document.getElementById(id).classList.remove('active');
+  updateTaskbar();
+}
+
+function maximizeWindow(id){
+  document.getElementById(id).classList.toggle('maximized');
+  focusWindow(id);
+}
+
+function focusWindow(id){
+  document.getElementById(id).style.zIndex=++highestZ;
+}
+
+function startOpen(id){
+  openWindow(id);
+  toggleStart();
+}
+
+document.querySelectorAll('.window').forEach(win=>{
+  win.addEventListener('pointerdown',()=>focusWindow(win.id));
+});
+
+/* DRAGGABLE WINDOWS */
+
+document.querySelectorAll('.window-bar').forEach(bar=>{
+  const win=bar.closest('.window');
+  let startX,startY,initialX,initialY,dragging=false;
+
+  bar.addEventListener('pointerdown',e=>{
+    if(e.target.closest('.window-controls'))return;
+    if(win.classList.contains('maximized'))return;
+
+    dragging=true;
+    startX=e.clientX;
+    startY=e.clientY;
+
+    const rect=win.getBoundingClientRect();
+    const desktopRect=document.getElementById('desktop').getBoundingClientRect();
+    initialX=rect.left-desktopRect.left;
+    initialY=rect.top-desktopRect.top;
+
+    bar.setPointerCapture(e.pointerId);
+    focusWindow(win.id);
+  });
+
+  bar.addEventListener('pointermove',e=>{
+    if(!dragging)return;
+    const desktop=document.getElementById('desktop');
+    const maxX=desktop.clientWidth-win.offsetWidth;
+    const maxY=desktop.clientHeight-win.offsetHeight-42;
+
+    win.style.left=Math.max(0,Math.min(initialX+e.clientX-startX,maxX))+'px';
+    win.style.top=Math.max(0,Math.min(initialY+e.clientY-startY,maxY))+'px';
+  });
+
+  bar.addEventListener('pointerup',()=>dragging=false);
+  bar.addEventListener('pointercancel',()=>dragging=false);
+});
+
+/* TASKBAR */
+
+function updateTaskbar(){
+  const holder=document.getElementById('task-buttons');
+  holder.innerHTML='';
+
+  document.querySelectorAll('.window.active').forEach(win=>{
+    const button=document.createElement('button');
+    button.className='task-button';
+    button.textContent=win.querySelector('.window-title').textContent;
+    button.onclick=()=>minimizeWindow(win.id);
+    holder.appendChild(button);
+  });
+}
+
+/* START MENU */
+
+function toggleStart(){
+  document.getElementById('start-menu').classList.toggle('open');
+}
+
+/* FILE EXPLORER */
+
+const folders={
+  HOME:[
+    ['▤','WELCOME.txt','welcome'],
+    ['▤','something.txt','secret'],
+    ['▧','image_001','image'],
+    ['▤','system.log','log'],
+    ['▧','PERSONAL','PERSONAL'],
+    ['▧','MISC','MISC'],
+    ['▧','DO NOT OPEN','locked']
+  ],
+  DOCUMENTS:[
+    ['▤','notes.txt','notesfile'],
+    ['▤','ideas.txt','ideas'],
+    ['▤','untitled.doc','untitled']
+  ],
+  DOWNLOADS:[
+    ['▧','image_001','image'],
+    ['▤','old_backup.txt','backup']
+  ],
+  PERSONAL:[
+    ['▤','diary.txt','diary'],
+    ['▤','read_this.txt','readthis']
+  ],
+  MISC:[
+    ['▤','???','question'],
+    ['▤','nothing.txt','nothing'],
+    ['▤','last_message.txt','lastmessage']
+  ]
+};
+
+const fileContents={
+  welcome:'<h2>WELCOME.txt</h2><p>Welcome to your desktop.</p><p>Take your time. There is no rush.</p>',
+  secret:'<h2>something.txt</h2><p>I do not think this was meant to be here.</p><br><p>Maybe check the guestbook.</p>',
+  image:'<h2>image_001</h2><p>[IMAGE FILE CORRUPTED]</p><p style="color:#666">Unable to display preview.</p>',
+  log:'<h2>system.log</h2><p>System started.</p><p>Files loaded.</p><p>Visitor detected.</p><p>System running normally.</p>',
+  notesfile:'<h2>notes.txt</h2><p>things to do:</p><p>1. buy milk</p><p>2. reply to that message</p><p>3. stop forgetting everything</p>',
+  ideas:'<h2>ideas.txt</h2><p>website ideas</p><p>something about a radio?</p><p>maybe a place to leave messages.</p>',
+  untitled:'<h2>untitled.doc</h2><p>This document is empty.</p>',
+  backup:'<h2>old_backup.txt</h2><p>Backup date: unknown.</p><p>Some things are better left where they were.</p>',
+  diary:'<h2>diary.txt</h2><p>29 November.</p><p>Nothing particularly interesting happened today.</p>',
+  readthis:'<h2>read_this.txt</h2><p>If you are reading this, you have too much free time.</p>',
+  question:'<h2>???</h2><p>Why are you still here?</p>',
+  nothing:'<h2>nothing.txt</h2><p>There is nothing here.</p>',
+  lastmessage:'<h2>last_message.txt</h2><p>Thanks for visiting.</p><p>See you around.</p>'
+};
+
+function showFolder(name){
+  const main=document.getElementById('files-main');
+  main.innerHTML=`
+    <p style="font-size:10px;color:#888;margin-bottom:22px">LOCATION / ${name}</p>
+    <div class="file-grid" id="folder-grid"></div>
+  `;
+
+  const grid=document.getElementById('folder-grid');
+  (folders[name]||[]).forEach(file=>{
+    const button=document.createElement('button');
+    button.className='file-item';
+    const icon=document.createElement('span');
+    icon.textContent=file[0];
+    const label=document.createElement('span');
+    label.textContent=file[1];
+    button.append(icon,label);
+    button.onclick=()=>file[2]==='PERSONAL'||file[2]==='MISC'
+      ?showFolder(file[2])
+      :openFile(file[2]);
+    grid.appendChild(button);
+  });
+}
+
+function openFile(name){
+  const main=document.getElementById('files-main');
+  if(name==='locked'){
+    main.innerHTML=`
+      <div class="file-preview">
+        <button class="action-button" onclick="showFolder('HOME')">← BACK</button>
+        <h2>ACCESS DENIED</h2>
+        <p>This folder is password protected.</p>
+        <input id="folder-password" placeholder="Password">
+        <button class="action-button" onclick="checkPassword()">UNLOCK</button>
+        <p id="password-message"></p>
+      </div>`;
+    return;
+  }
+
+  main.innerHTML=`
+    <div class="file-preview">
+      <button class="action-button" onclick="showFolder('HOME')">← BACK</button>
+      ${fileContents[name]||'<h2>FILE NOT FOUND</h2>'}
+    </div>`;
+}
+
+function checkPassword(){
+  const value=document.getElementById('folder-password').value;
+  const message=document.getElementById('password-message');
+
+  if(value.toLowerCase()==='promys'){
+    message.textContent='ACCESS GRANTED. Folder contents coming soon.';
+  }else{
+    message.textContent='Incorrect password.';
+  }
+}
+
+showFolder('HOME');
+
+/* CALCULATOR */
+
+let calcValue='0';
+
+function calcUpdate(){
+  document.getElementById('calc-display').value=calcValue;
+}
+
+function calcAdd(value){
+  if(calcValue==='0'&&'0123456789.'.includes(value))calcValue='';
+  calcValue+=value;
+  calcUpdate();
+}
+
+function calcClear(){
+  calcValue='0';
+  calcUpdate();
+}
+
+function calcDelete(){
+  calcValue=calcValue.slice(0,-1)||'0';
+  calcUpdate();
+}
+
+function calcCalculate(){
+  try{
+    if(!/^[0-9+\-*/.() ]+$/.test(calcValue))throw new Error();
+    const result=Function('"use strict";return ('+calcValue+')')();
+    if(!Number.isFinite(result))throw new Error();
+    calcValue=String(Number(result.toFixed(8)));
+  }catch{
+    calcValue='ERROR';
+  }
+  calcUpdate();
+}
+
+/* MUSIC PLAYER PLACEHOLDERS */
+
+function selectTrack(title,artist){
+  document.getElementById('track-title').textContent=title;
+  document.getElementById('track-artist').textContent=artist;
+}
+
+/* CALENDAR */
+
+function renderCalendar(){
+  const now=new Date();
+  const year=now.getFullYear();
+  const month=now.getMonth();
+
+  document.getElementById('calendar-heading').textContent=
+    now.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+
+  const grid=document.getElementById('calendar-grid');
+  grid.innerHTML='';
+
+  ['S','M','T','W','T','F','S'].forEach(day=>{
+    const cell=document.createElement('div');
+    cell.className='weekday';
+    cell.textContent=day;
+    grid.appendChild(cell);
+  });
+
+  const firstDay=new Date(year,month,1).getDay();
+  const totalDays=new Date(year,month+1,0).getDate();
+
+  for(let i=0;i<firstDay;i++){
+    grid.appendChild(document.createElement('div'));
+  }
+
+  for(let day=1;day<=totalDays;day++){
+    const cell=document.createElement('div');
+    cell.textContent=day;
+    if(day===now.getDate())cell.className='today';
+    grid.appendChild(cell);
+  }
+}
+renderCalendar();
+
+/* NOTES - SAVED LOCALLY */
+
+const note=document.getElementById('personal-note');
+try{
+  note.value=localStorage.getItem('promysDesktopNote')||'';
+  note.addEventListener('input',()=>{
+    localStorage.setItem('promysDesktopNote',note.value);
+  });
+}catch(e){}
+
+/* PROMYS APP */
+
+function appGo(){
+  let address=document.getElementById('app-address').value.trim();
+  if(!/^https?:\/\//i.test(address))address='https://'+address;
+
+  try{
+    const url=new URL(address);
+    if(!['http:','https:'].includes(url.protocol))return;
+    document.getElementById('app-frame').src=url.href;
+    document.getElementById('app-address').value=url.href;
+  }catch{
+    alert('Please enter a valid web address.');
+  }
+}
+
+function appHome(){
+  document.getElementById('app-address').value='https://promys.co.uk';
+  document.getElementById('app-frame').src='https://promys.co.uk';
+}
+
+function appBack(){
+  try{document.getElementById('app-frame').contentWindow.history.back();}
+  catch(e){appHome();}
+}
+
+function appForward(){
+  try{document.getElementById('app-frame').contentWindow.history.forward();}
+  catch(e){appHome();}
+}
+
+document.getElementById('app-address').addEventListener('keydown',e=>{
+  if(e.key==='Enter')appGo();
+});
+
+/* BROWSER */
+
+function navigateBrowser(){
+  let address=document.getElementById('browser-url').value.trim();
+  if(!/^https?:\/\//i.test(address))address='https://'+address;
+
+  try{
+    const url=new URL(address);
+    if(!['http:','https:'].includes(url.protocol))return;
+    document.getElementById('browser-frame').src=url.href;
+    document.getElementById('browser-url').value=url.href;
+  }catch{
+    alert('Please enter a valid web address.');
+  }
+}
+
+document.getElementById('browser-url').addEventListener('keydown',e=>{
+  if(e.key==='Enter')navigateBrowser();
+});
+
+/* CLOCK */
+
+function updateClock(){
+  const now=new Date();
+  document.getElementById('task-clock').textContent=
+    now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('desktop-time').textContent=
+    now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('desktop-date').textContent=
+    now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+}
+
+updateClock();
+setInterval(updateClock,10000);
+
+/* RANDOM SYSTEM NOTIFICATIONS */
+
+const messages=[
+  ['SYSTEM MESSAGE','Your files are up to date.'],
+  ['REMINDER','You have not checked your downloads.'],
+  ['UNKNOWN USER','Someone has been here before.'],
+  ['SYSTEM MESSAGE','Everything appears to be normal.'],
+  ['NEW MESSAGE','You have no new messages.']
+];
+
+function showNotification(){
+  const message=messages[Math.floor(Math.random()*messages.length)];
+  document.getElementById('notification-title').textContent=message[0];
+  document.getElementById('notification-text').textContent=message[1];
+
+  const notification=document.getElementById('notification');
+  notification.classList.add('show');
+
+  setTimeout(()=>notification.classList.remove('show'),4500);
+}
+
+setTimeout(showNotification,12000);
+
+/* ESCAPE KEY */
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    document.getElementById('start-menu').classList.remove('open');
+  }
+});
+</script>
+
+</body>
+</html>
