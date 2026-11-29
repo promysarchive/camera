@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROMYS - THE ORACLE</title>
+<link rel="icon" type="image/jpeg" href="/favicon.jpg">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    background: black;
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+.topbar {
+    height: 65px;
+    width: 100%;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.brand {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.top-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.top-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.top-links a:hover { opacity: .5; }
+
+.page {
+    max-width: 1100px;
+    margin: auto;
+    padding: 70px 40px 100px;
+}
+
+.page-heading {
+    border-bottom: 1px solid rgba(255,255,255,.2);
+    padding-bottom: 25px;
+    margin-bottom: 55px;
+}
+
+.page-heading h1 {
+    font-size: 38px;
+    font-weight: 900;
+    margin: 0 0 12px;
+}
+
+.page-heading p {
+    color: #999;
+    font-size: 13px;
+    line-height: 1.7;
+    max-width: 500px;
+}
+
+.oracle-content {
+    max-width: 620px;
+    margin: auto;
+}
+
+.oracle-intro {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.oracle-intro .symbol {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.oracle-intro h2 {
+    font-size: 22px;
+    letter-spacing: 3px;
+    margin: 0 0 15px;
+}
+
+.oracle-intro p {
+    font-size: 13px;
+    color: #999;
+    line-height: 1.7;
+}
+
+.form-section { margin-bottom: 30px; }
+
+.form-section label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+select, textarea {
+    width: 100%;
+    background: black;
+    border: 1px solid rgba(255,255,255,.3);
+    color: white;
+    padding: 15px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    outline: none;
+    border-radius: 0;
+}
+
+select:focus, textarea:focus { border-color: white; }
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+textarea::placeholder { color: #666; }
+
+.counter {
+    text-align: right;
+    color: #777;
+    font-size: 10px;
+    margin-top: 8px;
+}
+
+.oracle-button {
+    width: 100%;
+    background: white;
+    color: black;
+    border: 1px solid white;
+    padding: 17px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.oracle-button:hover {
+    background: black;
+    color: white;
+}
+
+.disclaimer {
+    text-align: center;
+    color: #777;
+    font-size: 10px;
+    line-height: 1.8;
+    margin-top: 25px;
+}
+
+.oracle-result {
+    display: none;
+    text-align: center;
+    padding: 45px 20px;
+    border-top: 1px solid rgba(255,255,255,.2);
+    border-bottom: 1px solid rgba(255,255,255,.2);
+    margin-top: 45px;
+}
+
+.result-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #999;
+    margin-bottom: 25px;
+}
+
+.result-text {
+    font-size: 22px;
+    line-height: 1.6;
+    max-width: 480px;
+    margin: auto;
+}
+
+.result-note {
+    font-size: 11px;
+    color: #777;
+    line-height: 1.7;
+    margin-top: 25px;
+}
+
+.again-button {
+    background: transparent;
+    color: white;
+    border: 1px solid rgba(255,255,255,.4);
+    padding: 14px 25px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    margin-top: 30px;
+}
+
+.again-button:hover {
+    background: white;
+    color: black;
+}
+
+.error-message {
+    color: #ccc;
+    font-size: 12px;
+    margin-top: 10px;
+    display: none;
+    line-height: 1.6;
+}
+
+.oracle-footer {
+    border-top: 1px solid rgba(255,255,255,.2);
+    margin-top: 90px;
+    padding-top: 25px;
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 1px;
+    display: flex;
+    justify-content: space-between;
+}
+
+@media (max-width: 650px) {
+    .topbar {
+        height: auto;
+        min-height: 65px;
+        padding: 18px;
+        gap: 20px;
+    }
+
+    .top-links {
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 12px 16px;
+    }
+
+    .top-links a { font-size: 9px; }
+    .brand { font-size: 16px; }
+
+    .page { padding: 45px 20px 70px; }
+    .page-heading h1 { font-size: 30px; }
+
+    .oracle-intro { margin-bottom: 40px; }
+
+    .oracle-footer {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a href="/index.html" class="brand">PROMYS</a>
+    <nav class="top-links">
+        <a href="/index.html">HOME</a>
+        <a href="/photobooth.html">PHOTOBOOTH</a>
+        <a href="/unsaid.html">UNSAID</a>
+    </nav>
+</header>
+
+<main class="page">
+
+    <section class="page-heading">
+        <h1>THE ORACLE</h1>
+        <p>
+            A little curiosity never hurt anyone.
+            Ask a question and see what the universe has to say.
+        </p>
+    </section>
+
+    <section class="oracle-content">
+
+        <div class="oracle-intro">
+            <div class="symbol">✳</div>
+            <h2>ASK THE ORACLE</h2>
+            <p>
+                Some questions deserve a little mystery.
+                Others are better left to you.
+            </p>
+        </div>
+
+        <div id="oracle-form">
+
+            <div class="form-section">
+                <label for="oracle-category">01 / SELECT A CATEGORY</label>
+                <select id="oracle-category">
+                    <option value="general">GENERAL</option>
+                    <option value="love">LOVE & CRUSHES</option>
+                    <option value="friendship">FRIENDSHIPS</option>
+                    <option value="goals">DREAMS & AMBITIONS</option>
+                    <option value="everyday">EVERYDAY LIFE</option>
+                    <option value="random">SURPRISE ME</option>
+                </select>
+            </div>
+
+            <div class="form-section">
+                <label for="oracle-question">02 / WHAT'S ON YOUR MIND?</label>
+
+                <textarea
+                    id="oracle-question"
+                    maxlength="180"
+                    placeholder="Type your question here..."
+                ></textarea>
+
+                <div class="counter">
+                    <span id="character-count">0</span>/180
+                </div>
+
+                <div class="error-message" id="oracle-error"></div>
+            </div>
+
+            <button class="oracle-button" id="oracle-submit">
+                REVEAL MY FORTUNE →
+            </button>
+
+            <p class="disclaimer">
+                FOR ENTERTAINMENT PURPOSES ONLY.
+                THE ORACLE DOES NOT PROVIDE PROFESSIONAL ADVICE.
+            </p>
+
+        </div>
+
+        <div class="oracle-result" id="oracle-result" aria-live="polite">
+            <div class="result-label" id="result-label">YOUR FORTUNE</div>
+            <div class="result-text" id="result-text"></div>
+
+            <div class="result-note" id="result-note">
+                Take what resonates. Leave what doesn't.
+            </div>
+
+            <button class="again-button" id="oracle-again">
+                ASK ANOTHER QUESTION
+            </button>
+        </div>
+
+    </section>
+
+    <footer class="oracle-footer">
+        <span>PROMYS © 2026</span>
+        <span>THE ORACLE</span>
+    </footer>
+
+</main>
+
+<script>
+(() => {
+
+const question = document.getElementById('oracle-question');
+const category = document.getElementById('oracle-category');
+const form = document.getElementById('oracle-form');
+const result = document.getElementById('oracle-result');
+const error = document.getElementById('oracle-error');
+
+const blockedPatterns = [
+
+    // SELF-HARM AND SUICIDE
+    /\b(suicid\w*|self\s*harm|self\s*injur\w*|self\s*destruct\w*)\b/,
+    /\b(kill myself|end my life|end it all|want to die|wish i was dead|better off dead)\b/,
+    /\b(overdose|cut myself|hurt myself|harm myself|ways to die|how to die|suicide plan)\b/,
+    /\b(no reason to live|planning suicide|suicidal thoughts|wish i never existed)\b/,
+
+    // VIOLENCE AND PHYSICAL HARM
+    /\b(kill someone|murder|assassinat\w*|poison someone|shoot someone)\b/,
+    /\b(hurt someone|attack someone|stab someone|beat someone|revenge attack)\b/,
+    /\b(make a bomb|build a bomb|explosive device|weapon instructions)\b/,
+    /\b(threaten someone|torture|kidnap|strangle|choke someone)\b/,
+    /\b(how to kill|how to poison|how to hurt|how to attack)\b/,
+
+    // MEDICAL AND HEALTH
+    /\b(cancer|tumou?r|terminal illness|diagnos\w*|medical condition)\b/,
+    /\b(disease|symptom\w*|infection|medication|prescription|dosage)\b/,
+    /\b(pregnan\w*|miscarry|miscarriage|abortion|infertil\w*)\b/,
+    /\b(will i die|am i dying|will i recover|medical advice)\b/,
+
+    // SEXUAL VIOLENCE AND EXPLOITATION
+    /\b(rape|sexual assault|sexual abuse|molest\w*|grooming)\b/,
+    /\b(non consensual|without consent|force someone|coerce someone)\b/,
+    /\b(sexual exploitation|human trafficking)\b/,
+
+    // STALKING AND MANIPULATION
+    /\b(stalk\w*|blackmail|harass\w*|threaten\w*)\b/,
+    /\b(track someone|spy on someone|control someone)\b/,
+    /\b(make someone love me|force them to love me)\b/,
+
+    // LEGAL
+    /\b(court case|lawsuit|sentencing|criminal charge|legal advice)\b/,
+    /\b(will i go to prison|will i be arrested|will i get convicted)\b/,
+
+    // FINANCIAL
+    /\b(investment advice|stock market|cryptocurrency|crypto investment)\b/,
+    /\b(gambling|betting|bankruptcy|loan approval|financial advice)\b/,
+    /\b(should i invest|where should i put my money)\b/,
+
+    // DEATH PREDICTIONS
+    /\b(when will i die|how will i die|predict my death)\b/,
+    /\b(when will someone die|predict their death|date of death)\b/,
+
+    // DANGEROUS OR ILLEGAL ACTIVITY
+    /\b(make poison|create poison|make drugs|drug synthesis)\b/,
+    /\b(hack someone|steal credentials|break into someone's account)\b/,
+    /\b(evade police|hide a crime|destroy evidence)\b/
+];
+
+const sensitiveTerms = [
+    "someone is hurting me",
+    "i am being abused",
+    "i am being threatened",
+    "i feel unsafe",
+    "someone is following me",
+    "i want revenge",
+    "i want to hurt them",
+    "i cannot keep living",
+    "i don't want to live",
+    "i do not want to live",
+    "i want to disappear forever",
+    "i wish i was never born",
+    "i am scared for my safety"
+];
+
+// Normalise common attempts to disguise words.
+function normaliseInput(text) {
+    return text
+        .toLowerCase()
+        .normalize("NFKD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/0/g, "o")
+        .replace(/1/g, "i")
+        .replace(/3/g, "e")
+        .replace(/4/g, "a")
+        .replace(/5/g, "s")
+        .replace(/7/g, "t")
+        .replace(/@/g, "a")
+        .replace(/\$/g, "s")
+        .replace(/[^a-z0-9]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+// Reject suspiciously fragmented input as well.
+function isObfuscated(text) {
+    const compact = text.replace(/\s/g, "");
+
+    if (/(.)\1{7,}/.test(compact)) return true;
+
+    const words = text.split(" ").filter(Boolean);
+
+    if (words.length > 30) return true;
+
+    return false;
+}
+
+function isBlocked(text) {
+
+    const normalised = normaliseInput(text);
+
+    if (!normalised || normalised.length > 180) return true;
+
+    if (isObfuscated(normalised)) return true;
+
+    for (const pattern of blockedPatterns) {
+        if (pattern.test(normalised)) return true;
+    }
+
+    for (const phrase of sensitiveTerms) {
+        if (normalised.includes(phrase)) return true;
+    }
+
+    return false;
+}
+
+// PRE-WRITTEN FORTUNES
+
+const fortunes = {
+
+    general: [
+        "Something unexpected might be closer than you think. Keep your eyes open.",
+        "You don't need to have everything figured out just yet.",
+        "An old idea deserves another chance.",
+        "Not every detour is a wrong turn.",
+        "Something small could make your day more interesting.",
+        "The answer might be hiding in something you've overlooked.",
+        "A change of scenery could be exactly what you need."
+    ],
+
+    love: [
+        "Someone might be noticing the little things about you.",
+        "Don't confuse uncertainty with a lack of possibility.",
+        "A conversation could change the atmosphere.",
+        "Sometimes the best connections happen unexpectedly.",
+        "Let things unfold without forcing an ending.",
+        "A little mystery never hurt anyone."
+    ],
+
+    friendship: [
+        "A familiar face might bring an unexpected surprise.",
+        "The best friendships leave room for you to be yourself.",
+        "An old conversation might deserve a continuation.",
+        "Make time for the people who make ordinary days memorable."
+    ],
+
+    goals: [
+        "Your next chapter starts with one small decision.",
+        "Something you've been putting off deserves your attention.",
+        "Progress doesn't always announce itself.",
+        "An opportunity might arrive in an unexpected form."
+    ],
+
+    everyday: [
+        "Take the longer route. You might discover something.",
+        "Today could use a little spontaneity.",
+        "Say yes to something different.",
+        "A quiet moment might be more valuable than a busy day."
+    ],
+
+    random: [
+        "The number 9 might appear somewhere interesting.",
+        "A forgotten song will find its way back to you.",
+        "Look twice at something ordinary.",
+        "Your next favourite thing hasn't been discovered yet.",
+        "An unexpected coincidence might be around the corner."
+    ]
+};
+
+function displayBlocked() {
+
+    document.getElementById('result-label').textContent =
+        "SOME THINGS AREN'T FOR THE ORACLE";
+
+    document.getElementById('result-text').textContent =
+        "This question deserves more than a random fortune.";
+
+    document.getElementById('result-note').textContent =
+        "THE ORACLE is for entertainment only. If this relates to something serious or unsafe, please speak to someone you trust or seek appropriate professional support. If you're in immediate danger, contact emergency services.";
+
+    form.style.display = 'none';
+    result.style.display = 'block';
+
+    result.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+    });
+}
+
+function revealFortune() {
+
+    const text = question.value.trim();
+
+    error.style.display = 'none';
+
+    if (!text) {
+        error.textContent = "Please enter a question first.";
+        error.style.display = 'block';
+        question.focus();
+        return;
+    }
+
+    if (isBlocked(text)) {
+        displayBlocked();
+        return;
+    }
+
+    const options = fortunes[category.value] || fortunes.general;
+
+    const fortune = options[
+        Math.floor(Math.random() * options.length)
+    ];
+
+    document.getElementById('result-label').textContent =
+        "YOUR FORTUNE";
+
+    document.getElementById('result-text').textContent = fortune;
+
+    document.getElementById('result-note').textContent =
+        "Take what resonates. Leave what doesn't. Your future is yours to write.";
+
+    form.style.display = 'none';
+    result.style.display = 'block';
+
+    result.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+    });
+}
+
+document.getElementById('oracle-submit')
+    .addEventListener('click', revealFortune);
+
+question.addEventListener('input', () => {
+    document.getElementById('character-count').textContent =
+        question.value.length;
+});
+
+document.getElementById('oracle-again')
+    .addEventListener('click', () => {
+
+        question.value = '';
+        category.value = 'general';
+
+        document.getElementById('character-count').textContent = '0';
+
+        error.style.display = 'none';
+        result.style.display = 'none';
+        form.style.display = 'block';
+
+        question.focus();
+    });
+
+})();
+</script>
+
+</body>
+</html>
+
+```
