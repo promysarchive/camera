@@ -1,174 +1,307 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PROMYS - ARCHIVE</title>
-    <link rel="icon" type="image/jpeg" href="/favicon.jpg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>PROMYS — ARCHIVE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#080808;--white:#f5f5f5;--grey:#858585;--line:#303030;--panel:#111;--soft:#1a1a1a}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Space Grotesk',sans-serif}
+body.no-scroll{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{color:inherit}
 
-        body {
-            background: #080808;
-            color: white;
-            font-family: Arial, sans-serif;
-            min-height: 100vh;
-        }
+/* SHARED HEADER — KEPT AS PROVIDED */
+.topbar{
+    height:65px;width:100%;padding:0 40px;display:flex;
+    justify-content:space-between;align-items:center;
+    border-bottom:1px solid rgba(255,255,255,0.2);
+}
+.brand{color:white;text-decoration:none;font-family:Arial,sans-serif;font-size:18px;font-weight:900;letter-spacing:1px}
+.top-links{display:flex;align-items:center;gap:28px}
+.top-links a{color:white;text-decoration:none;font-size:10px;letter-spacing:1px;transition:opacity .2s ease}
+.top-links a:hover{opacity:.5}
 
-        .topbar {
-            height: 65px;
-            width: 100%;
-            padding: 0 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-        }
+/* PHOTO-LED ALBUM GRID */
+.archive-wrap{max-width:1500px;margin:0 auto;padding:58px 8% 80px}
 
-        .brand {
-            color: white;
-            text-decoration: none;
-            font-family: Arial, sans-serif;
-            font-size: 18px;
-            font-weight: 900;
-            letter-spacing: 1px;
-        }
+.section-heading{display:flex;justify-content:space-between;gap:20px;padding:18px 0;margin-bottom:8px;color:var(--grey);font:9px 'DM Mono',monospace;letter-spacing:1.2px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:76px 25px;align-items:start;padding:26px 0 105px}
+.collection{display:block;width:100%;min-width:0;border:0;padding:0;color:inherit;background:none;text-align:left;cursor:pointer}
+.collection:nth-child(3n+1){grid-column:1/7}
+.collection:nth-child(3n+2){grid-column:8/13;margin-top:100px}
+.collection:nth-child(3n){grid-column:3/11;margin-top:5px}
+.cover{position:relative;padding:8px;background:#171717;overflow:hidden;transition:transform .35s ease;aspect-ratio:4/3}
+.collection:nth-child(3n+1) .cover{aspect-ratio:4/5}
+.collection:nth-child(3n+2) .cover{aspect-ratio:3/4}
+.collection:nth-child(3n) .cover{aspect-ratio:16/10}
+.collection:hover .cover,.collection:focus-visible .cover{transform:rotate(0) scale(1.012)}
+.cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s ease,opacity .3s}
+.collection:hover .cover img{transform:scale(1.035)}
+.cover-shade{position:absolute;inset:8px;background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 35%,rgba(0,0,0,.3));pointer-events:none}
+.cover-label,.cover-count{position:absolute;padding:8px 10px;background:#080808;color:white;font:9px 'DM Mono',monospace;letter-spacing:1px}
+.cover-label{top:17px;left:17px}
+.cover-count{right:17px;bottom:17px}
+.collection-info{display:flex;justify-content:space-between;align-items:start;gap:15px;margin-top:19px}
+.collection-info h2{font-size:clamp(18px,2.1vw,27px);font-weight:500;letter-spacing:-1.1px}
+.collection-info p{margin-top:8px;color:var(--grey);font:9px 'DM Mono',monospace;line-height:1.9;letter-spacing:.5px}
+.collection-arrow{font-size:22px;transition:transform .2s}
+.collection:hover .collection-arrow{transform:translate(4px,-4px)}
+.collection:focus-visible{outline:1px solid white;outline-offset:10px}
+.empty-state{display:none;padding:70px 0 110px;text-align:center;color:var(--grey);font:10px 'DM Mono',monospace;letter-spacing:1px}
+.empty-state.visible{display:block}
 
-        .top-links {
-            display: flex;
-            align-items: center;
-            gap: 28px;
-        }
+/* ENTRY MODAL */
+.modal{display:none;position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.94);padding:24px;overflow-y:auto}
+.modal.open{display:block}
+.modal-inner{max-width:1050px;margin:20px auto;padding:clamp(20px,4vw,42px);background:#0b0b0b;border:1px solid var(--line)}
+.modal-top{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.close{background:none;color:white;border:0;cursor:pointer;font-size:30px;line-height:1;padding:0 0 8px 10px}
+.close:hover{opacity:.55}
+.modal-title{font-size:clamp(42px,9vw,100px);letter-spacing:-.085em;line-height:.9;margin:32px 0 16px}
+.modal-meta{color:var(--grey);font:9px 'DM Mono',monospace;line-height:2.1;letter-spacing:.8px;margin-bottom:30px}
+.modal-note{max-width:620px;color:#c4c4c4;font-size:13px;line-height:1.9;white-space:pre-wrap;margin-bottom:35px}
+.modal-video{display:none;width:100%;max-height:68vh;object-fit:contain;background:#000;margin:0 0 32px}
+.modal-video.visible{display:block}
+.photo-grid{columns:2;column-gap:15px}
+.photo-grid img{width:100%;display:block;margin:0 0 15px;break-inside:avoid}
+.photo-placeholder{padding:42px 20px;background:#151515;border:1px solid #292929;color:var(--grey);font:9px 'DM Mono',monospace;text-align:center;margin-bottom:15px;line-height:2;break-inside:avoid}
+.modal-footer{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);padding-top:16px;margin-top:25px;color:#777;font:9px 'DM Mono',monospace;letter-spacing:1px}
 
-        .top-links a {
-            color: white;
-            text-decoration: none;
-            font-size: 10px;
-            letter-spacing: 1px;
-            transition: opacity 0.2s ease;
-        }
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:25px 5%;display:flex;justify-content:space-between;gap:15px;color:var(--grey);font:9px 'DM Mono',monospace;letter-spacing:1px}
 
-        .top-links a:hover {
-            opacity: 0.5;
-        }
-
-        @media (max-width: 650px) {
-            .topbar {
-                height: auto;
-                min-height: 65px;
-                padding: 18px;
-                gap: 20px;
-            }
-
-            .top-links {
-                justify-content: flex-end;
-                flex-wrap: wrap;
-                gap: 12px 16px;
-            }
-
-            .top-links a {
-                font-size: 9px;
-            }
-
-            .brand {
-                font-size: 16px;
-            }
-
-   /* FOOTER */
-    footer {
-      border-top: 1px solid #222;
-      padding: 30px 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .footer-brand {
-      font-size: 11px;
-      letter-spacing: 2px;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links a {
-      color: #888;
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .copyright {
-      color: #555;
-      font-size: 10px;
-      width: 100%;
-      margin-top: 10px;
-    }
-
-    /* MOBILE */
-    @media (max-width: 600px) {
-      .topbar {
-        padding: 20px 5%;
-        align-items: flex-start;
-        gap: 18px;
-        flex-direction: column;
-      }
-
-      .nav {
-        gap: 16px;
-      }
-
-      .nav a {
-        font-size: 10px;
-      }
-
-      .container {
-        margin: 55px auto;
-      }
-
-      .updated {
-        margin-bottom: 35px;
-      }
-
-      .section {
-        padding: 24px 0;
-      }
-
-      footer {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .copyright {
-        margin-top: 0;
-      }
-    }
-    </style>
+/* RESPONSIVE */
+@media(max-width:800px){
+    .archive-wrap{padding:0 6%}
+    .archive-hero{padding-top:62px}
+    .hero-bottom{align-items:flex-start;flex-direction:column}
+    .archive-stats{gap:28px}
+    .archive-controls{align-items:flex-start;flex-direction:column}
+    .search-wrap{width:100%;max-width:360px}
+    .grid{gap:58px 16px}
+}
+@media(max-width:650px){
+    .topbar{height:auto;min-height:65px;padding:18px;gap:20px}
+    .top-links{justify-content:flex-end;flex-wrap:wrap;gap:12px 16px}
+    .top-links a{font-size:9px}
+    .brand{font-size:16px}
+    .archive-wrap{padding:0 6%}
+    .archive-hero{padding:52px 0 38px}
+    .hero-topline{margin-bottom:25px}
+    .archive-title{font-size:clamp(58px,18vw,105px)}
+    .hero-bottom{margin-top:30px;gap:28px}
+    .hero-description{font-size:12px}
+    .archive-stats{width:100%;justify-content:space-between;gap:12px}
+    .stat strong{font-size:22px}
+    .filters{gap:6px}
+    .filter{padding:9px 10px;font-size:8px}
+    .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 13px;padding:20px 0 75px}
+    .collection:nth-child(3n+1){grid-column:1/6}
+    .collection:nth-child(3n+2){grid-column:3/7;margin-top:0}
+    .collection:nth-child(3n){grid-column:1/7;margin-top:0}
+    .collection-info{margin-top:14px}
+    .collection-info h2{font-size:17px}
+    .collection-info p{font-size:8px}
+    .cover-label,.cover-count{font-size:8px;padding:7px 8px}
+    .modal{padding:10px}
+    .modal-inner{margin:10px auto;padding:22px 15px}
+    .photo-grid{columns:1}
+    footer{padding:22px 6%;font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
 </head>
 
 <body>
+<header class="topbar">
+    <a href="index.html" class="brand">PROMYS</a>
+    <nav class="top-links">
+        <a href="index.html">HOME</a>
+        <a href="archive.html">ARCHIVE</a>
+        <a href="photobooth.html">PHOTOBOOTH</a>
+        <a href="unsaid.html">UNSAID</a>
+    </nav>
+</header>
 
-    <header class="topbar">
-        <a href="index.html" class="brand">PROMYS</a>
+<main>
+    <div class="archive-wrap">
+        <section class="grid" id="collection-grid" aria-label="Archive albums"></section>
+        <div class="empty-state" id="empty-state">NO ALBUMS FOUND.</div>
+    </div>
+</main>
 
-        <nav class="top-links">
-            <a href="index.html">HOME</a>
-            <a href="archive.html">ARCHIVE</a>
-            <a href="photobooth.html">PHOTOBOOTH</a>
-            <a href="unsaid.html">UNSAID</a>
-        </nav>
-    </header>
+<footer>
+    <span>PROMYS® ARCHIVE</span>
+    <span>PERSONAL / 2026</span>
+</footer>
 
+<div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-inner">
+        <div class="modal-top">
+            <p class="eyebrow">PERSONAL ARCHIVE / ENTRY</p>
+            <button class="close" id="close-modal" aria-label="Close entry">&times;</button>
+        </div>
+        <h2 class="modal-title" id="modal-title"></h2>
+        <p class="modal-meta" id="modal-meta"></p>
+        <video class="modal-video" id="modal-video" controls playsinline muted preload="metadata">
+            Your browser does not support the video tag.
+        </video>
+        <p class="modal-note" id="modal-note"></p>
+        <div class="photo-grid" id="photo-grid"></div>
+        <div class="modal-footer">
+            <span>PROMYS® / ARCHIVE</span>
+            <span id="modal-entry-number">ENTRY P-001</span>
+        </div>
+    </div>
+</div>
+
+<script>
+const collections = [
+    {
+        title: "SINN6R",
+        date: "27 APRIL 2026",
+        location: "OUTERNET / LONDON",
+        category: "LIVE / MUSIC",
+        cover: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1200&q=85",
+        video: "promys%20vlog%20sinn6r%202.mp4",
+        photos: [],
+        note: "SINN6R THROUGH MY EYES.\n\n"
+    }
+];
+
+const grid = document.getElementById("collection-grid");
+const modal = document.getElementById("modal");
+let lastFocusedElement = null;
+
+function renderCollections() {
+    grid.replaceChildren();
+
+    collections.forEach((item, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "collection";
+        button.setAttribute("aria-label", "Open album " + item.title);
+
+        const cover = document.createElement("div");
+        cover.className = "cover";
+
+        const img = document.createElement("img");
+        img.src = item.cover;
+        img.alt = item.title + " album cover";
+        img.loading = "lazy";
+
+        const shade = document.createElement("span");
+        shade.className = "cover-shade";
+        shade.setAttribute("aria-hidden", "true");
+
+        const label = document.createElement("span");
+        label.className = "cover-label";
+        label.textContent = "P-" + String(index + 1).padStart(3, "0");
+
+        cover.append(img, shade, label);
+
+        const info = document.createElement("div");
+        info.className = "collection-info";
+
+        const title = document.createElement("h2");
+        title.textContent = item.title;
+
+        const meta = document.createElement("p");
+        meta.textContent = item.date + " / " + item.location;
+
+        const arrow = document.createElement("span");
+        arrow.className = "collection-arrow";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "↗";
+
+        const text = document.createElement("div");
+        text.append(title, meta);
+        info.append(text, arrow);
+        button.append(cover, info);
+
+        button.addEventListener("click", () => openCollection(item, index));
+        grid.appendChild(button);
+    });
+
+    document.getElementById("empty-state").classList.toggle("visible", collections.length === 0);
+}
+
+function openCollection(item, index) {
+    lastFocusedElement = document.activeElement;
+    document.getElementById("modal-title").textContent = item.title;
+    document.getElementById("modal-meta").textContent =
+        item.date + " / " + item.location + " / " + item.category;
+    document.getElementById("modal-note").textContent = item.note;
+    document.getElementById("modal-entry-number").textContent =
+        "ALBUM P-" + String(index + 1).padStart(3, "0");
+
+    const video = document.getElementById("modal-video");
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+    video.classList.remove("visible");
+
+    if (item.video) {
+        video.src = item.video;
+        video.classList.add("visible");
+    }
+
+    const photoGrid = document.getElementById("photo-grid");
+    photoGrid.replaceChildren();
+
+    if (!item.photos || item.photos.length === 0) {
+        const placeholder = document.createElement("div");
+        placeholder.className = "photo-placeholder";
+        placeholder.textContent = "PHOTOS AND VIDEOS FOR THIS ALBUM WILL APPEAR HERE.";
+        photoGrid.appendChild(placeholder);
+    } else {
+        item.photos.forEach(src => {
+            const img = document.createElement("img");
+            img.src = src;
+            img.alt = item.title + " photograph";
+            img.loading = "lazy";
+            photoGrid.appendChild(img);
+        });
+    }
+
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("no-scroll");
+    document.getElementById("close-modal").focus();
+
+    if (item.video) video.play().catch(() => {});
+}
+
+function closeCollection() {
+    if (!modal.classList.contains("open")) return;
+    const video = document.getElementById("modal-video");
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("no-scroll");
+    if (lastFocusedElement) lastFocusedElement.focus();
+}
+
+document.getElementById("close-modal").addEventListener("click", closeCollection);
+modal.addEventListener("click", event => {
+    if (event.target === modal) closeCollection();
+});
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeCollection();
+});
+
+renderCollections();
+</script>
 </body>
 </html>
