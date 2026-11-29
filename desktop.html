@@ -8,59 +8,76 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif;overflow:hidden}
 
-/* WEBSITE HEADER */
-.topbar{
-height:65px;width:100%;display:flex;align-items:center;
-justify-content:space-between;padding:0 40px;
-border-bottom:1px solid #333;position:relative;
-z-index:10000;background:#000
+body{
+  margin:0;background:#000;color:#fff;
+  font-family:Arial,sans-serif;overflow:hidden
 }
-.brand{color:white;font-size:18px;font-weight:bold;text-decoration:none;letter-spacing:1px}
+
+/* PROMYS WEBSITE HEADER */
+.topbar{
+  height:65px;width:100%;display:flex;
+  align-items:center;justify-content:space-between;
+  padding:0 40px;border-bottom:1px solid #333;
+  position:relative;z-index:10000;background:#000
+}
+.brand{
+  color:white;font-size:18px;font-weight:bold;
+  text-decoration:none;letter-spacing:1px
+}
 .top-links{display:flex;gap:28px}
-.top-links a{color:white;text-decoration:none;font-size:10px;letter-spacing:1px}
+.top-links a{
+  color:white;text-decoration:none;
+  font-size:10px;letter-spacing:1px
+}
 .top-links a:hover{opacity:.5}
 
 /* DESKTOP */
 .desktop{
-height:calc(100dvh - 65px);position:relative;overflow:hidden;
-background:#090909;
-background-image:radial-gradient(#292929 .6px,transparent .6px);
-background-size:24px 24px
+  height:calc(100dvh - 65px);
+  position:relative;overflow:hidden;
+  background:#090909;
+  background-image:radial-gradient(#292929 .6px,transparent .6px);
+  background-size:24px 24px
 }
 .desktop-icons{
-position:absolute;top:22px;left:20px;
-display:grid;grid-template-columns:repeat(3,85px);
-gap:12px 8px;z-index:2
+  position:absolute;top:22px;left:20px;
+  display:grid;grid-template-columns:repeat(3,85px);
+  gap:12px 8px;z-index:2
 }
 .desktop-icon{
-width:85px;min-height:78px;padding:8px 4px;
-border:1px solid transparent;background:transparent;
-color:white;font-family:inherit;cursor:pointer;
-display:flex;flex-direction:column;align-items:center;
-justify-content:center;gap:8px
+  width:85px;min-height:78px;padding:8px 4px;
+  border:1px solid transparent;background:transparent;
+  color:white;font-family:inherit;cursor:pointer;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:8px
 }
-.desktop-icon:hover,.desktop-icon:focus-visible{
-background:#ffffff12;border-color:#ffffff55;outline:none
+.desktop-icon:hover{
+  background:#ffffff12;border-color:#ffffff55
 }
 .symbol{font-size:27px;line-height:1}
-.desktop-icon span:last-child{font-size:10px;text-align:center}
+.desktop-icon span:last-child{
+  font-size:10px;text-align:center
+}
 
 /* STICKY NOTE */
 .sticky-note{
-position:absolute;right:45px;top:40px;width:185px;
-background:#171717;border:1px solid #555;padding:15px;
-transform:rotate(2deg);z-index:1
+  position:absolute;right:45px;top:40px;width:185px;
+  background:#171717;border:1px solid #555;
+  padding:15px;transform:rotate(2deg);z-index:1
 }
-.sticky-note small{font-size:9px;color:#888;letter-spacing:1px}
-.sticky-note p{font-size:12px;line-height:1.6;margin-bottom:0}
+.sticky-note small{
+  font-size:9px;color:#888;letter-spacing:1px
+}
+.sticky-note p{
+  font-size:12px;line-height:1.6;margin-bottom:0
+}
 
-/* DESKTOP WIDGETS */
+/* CLOCK WIDGET */
 .desktop-widget{
-position:absolute;right:45px;bottom:75px;
-width:185px;border:1px solid #444;background:#101010;
-padding:13px;z-index:1
+  position:absolute;right:45px;bottom:75px;
+  width:185px;border:1px solid #444;
+  background:#101010;padding:13px;z-index:1
 }
 .desktop-widget .date{font-size:10px;color:#999}
 .desktop-widget .time{font-size:30px;margin:7px 0}
@@ -68,56 +85,58 @@ padding:13px;z-index:1
 
 /* WINDOWS */
 .window{
-position:absolute;top:100px;left:170px;
-width:min(720px,calc(100% - 190px));
-height:min(510px,calc(100% - 135px));
-min-width:280px;min-height:200px;
-background:#080808;border:1px solid #777;
-display:none;flex-direction:column;z-index:10;
-box-shadow:0 15px 50px #000b
+  position:absolute;top:100px;left:170px;
+  width:min(720px,calc(100% - 190px));
+  height:min(510px,calc(100% - 135px));
+  min-width:280px;min-height:200px;
+  background:#080808;border:1px solid #777;
+  display:none;flex-direction:column;z-index:10;
+  box-shadow:0 15px 50px #000b
 }
 .window.active{display:flex}
 .window.maximized{
-top:8px!important;left:8px!important;
-width:calc(100% - 16px)!important;
-height:calc(100% - 58px)!important
+  top:8px!important;left:8px!important;
+  width:calc(100% - 16px)!important;
+  height:calc(100% - 58px)!important
 }
 .window-bar{
-height:38px;flex-shrink:0;background:#171717;
-border-bottom:1px solid #555;display:flex;
-align-items:center;justify-content:space-between;
-padding:0 12px;cursor:grab;user-select:none;
-touch-action:none
+  height:38px;flex-shrink:0;background:#171717;
+  border-bottom:1px solid #555;display:flex;
+  align-items:center;justify-content:space-between;
+  padding:0 12px;cursor:grab;user-select:none;
+  touch-action:none
 }
 .window-bar:active{cursor:grabbing}
 .window-title{font-size:11px;letter-spacing:1px}
 .window-controls{display:flex;gap:15px}
 .window-controls button{
-background:none;border:none;color:white;
-font-size:15px;cursor:pointer
+  background:none;border:none;color:white;
+  font-size:15px;cursor:pointer
 }
 .window-controls button:hover{opacity:.5}
 .window-content{flex:1;min-height:0;overflow:auto}
 
 /* SHARED BUTTONS */
 .action-button{
-background:#171717;border:1px solid #555;color:white;
-padding:9px 13px;font-size:11px;cursor:pointer
+  background:#171717;border:1px solid #555;
+  color:white;padding:9px 13px;font-size:11px;
+  cursor:pointer
 }
 .action-button:hover{background:#333}
 input,textarea{
-font-family:Arial,sans-serif;background:#080808;
-border:1px solid #444;color:white;padding:9px
+  font-family:Arial,sans-serif;background:#080808;
+  border:1px solid #444;color:white;padding:9px
 }
 
 /* PROMYS APP */
 .app-toolbar{
-display:flex;align-items:center;gap:7px;padding:9px;
-background:#111;border-bottom:1px solid #444
+  display:flex;align-items:center;gap:7px;
+  padding:9px;background:#111;
+  border-bottom:1px solid #444
 }
 .app-toolbar button{
-color:white;background:#222;border:1px solid #555;
-padding:7px 10px;font-size:11px;cursor:pointer
+  color:white;background:#222;border:1px solid #555;
+  padding:7px 10px;font-size:11px;cursor:pointer
 }
 .app-address{flex:1;min-width:0;font-size:11px}
 .app-frame-wrap{height:calc(100% - 40px);min-height:0}
@@ -126,20 +145,20 @@ padding:7px 10px;font-size:11px;cursor:pointer
 /* FILE EXPLORER */
 .files-layout{display:flex;height:100%}
 .files-sidebar{
-width:145px;flex-shrink:0;padding:15px 10px;
-border-right:1px solid #333;font-size:11px;color:#999
+  width:145px;flex-shrink:0;padding:15px 10px;
+  border-right:1px solid #333;font-size:11px;color:#999
 }
 .files-sidebar p{padding:9px;cursor:pointer}
 .files-sidebar p:hover{background:#222;color:white}
 .files-main{padding:20px;flex:1}
 .file-grid{
-display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));
-gap:14px
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));
+  gap:14px
 }
 .file-item{
-color:white;background:none;border:1px solid transparent;
-padding:12px 5px;cursor:pointer;display:flex;
-flex-direction:column;align-items:center;gap:9px;font-size:10px
+  color:white;background:none;border:1px solid transparent;
+  padding:12px 5px;cursor:pointer;display:flex;
+  flex-direction:column;align-items:center;gap:9px;font-size:10px
 }
 .file-item:hover{border-color:#555;background:#ffffff0c}
 .file-item span:first-child{font-size:27px}
@@ -148,41 +167,60 @@ flex-direction:column;align-items:center;gap:9px;font-size:10px
 /* CALCULATOR */
 .calculator{width:260px;margin:25px auto}
 .calc-display{
-width:100%;height:60px;text-align:right;
-font-size:23px;margin-bottom:10px
+  width:100%;height:60px;text-align:right;
+  font-size:23px;margin-bottom:10px
 }
-.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.calc-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px
+}
 .calc-grid button{
-height:48px;background:#181818;border:1px solid #444;
-color:white;font-size:16px;cursor:pointer
+  height:48px;background:#181818;
+  border:1px solid #444;color:white;
+  font-size:16px;cursor:pointer
 }
 .calc-grid button:hover{background:#444}
 
 /* MUSIC PLAYER */
-.music-player{
-max-width:370px;margin:45px auto;padding:20px;
-text-align:center;border:1px solid #444
+.music-library{
+  padding:25px;max-width:650px;margin:auto
 }
-.album-art{
-width:170px;height:170px;margin:0 auto 20px;
-border:1px solid #555;background:#111;
-display:flex;align-items:center;justify-content:center;
-font-size:48px
+.music-heading{margin-bottom:28px}
+.music-label{
+  font-size:9px;letter-spacing:2px;color:#888
 }
-.track-title{font-size:14px;margin-bottom:6px}
-.track-artist{font-size:11px;color:#888}
-.music-controls{display:flex;justify-content:center;gap:15px;margin-top:20px}
-.music-controls button{
-background:none;border:1px solid #555;color:white;
-padding:10px 15px;cursor:pointer
+.music-heading h2{
+  font-size:21px;font-weight:normal;
+  letter-spacing:1px;margin:12px 0 5px
+}
+.music-heading p{font-size:11px;color:#888}
+.track{margin-bottom:25px}
+.track-number{
+  font-size:9px;letter-spacing:1.5px;
+  color:#888;margin-bottom:9px
+}
+.track iframe{
+  display:block;border:0;width:100%;
+  background:#111
+}
+.music-legal{
+  border-top:1px solid #333;
+  margin-top:20px;padding-top:15px;
+  color:#777;font-size:9px;
+  line-height:1.7;letter-spacing:.2px
+}
+.music-footer{
+  margin-top:14px;font-size:9px;
+  letter-spacing:1px;color:#777
 }
 
 /* CALENDAR */
 .calendar{padding:22px;max-width:360px;margin:auto}
 .calendar h2{font-size:16px;font-weight:normal}
-.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.calendar-grid{
+  display:grid;grid-template-columns:repeat(7,1fr);gap:5px
+}
 .calendar-grid div{
-text-align:center;padding:9px 0;font-size:11px
+  text-align:center;padding:9px 0;font-size:11px
 }
 .calendar-grid .weekday{color:#777}
 .calendar-grid .today{border:1px solid white}
@@ -192,74 +230,80 @@ text-align:center;padding:9px 0;font-size:11px
 .note-content h2{font-size:18px;font-weight:normal}
 .note-content p{color:#ccc}
 
-/* BIN */
-.empty-bin{text-align:center;padding:70px 20px;color:#888;font-size:12px}
+/* RECYCLE BIN */
+.empty-bin{
+  text-align:center;padding:70px 20px;
+  color:#888;font-size:12px
+}
 
 /* TASKBAR */
 .taskbar{
-position:absolute;bottom:0;left:0;right:0;height:42px;
-background:#111;border-top:1px solid #444;
-display:flex;align-items:center;justify-content:space-between;
-padding:0 12px;z-index:9000
+  position:absolute;bottom:0;left:0;right:0;
+  height:42px;background:#111;border-top:1px solid #444;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 12px;z-index:9000
 }
 .taskbar-left{display:flex;align-items:center;gap:7px}
 .start-button,.task-button{
-height:28px;padding:0 11px;background:#222;
-border:1px solid #444;color:white;font-size:10px;cursor:pointer
+  height:28px;padding:0 11px;background:#222;
+  border:1px solid #444;color:white;font-size:10px;
+  cursor:pointer
 }
 .taskbar-right{font-size:10px;color:#aaa}
 #task-buttons{display:flex;gap:5px}
 
 /* START MENU */
 .start-menu{
-display:none;position:absolute;bottom:47px;left:10px;
-width:220px;background:#111;border:1px solid #666;
-padding:12px;z-index:9500
+  display:none;position:absolute;bottom:47px;left:10px;
+  width:220px;background:#111;border:1px solid #666;
+  padding:12px;z-index:9500
 }
 .start-menu.open{display:block}
 .start-menu button{
-display:block;width:100%;text-align:left;padding:12px;
-background:none;border:none;color:white;font-size:12px;cursor:pointer
+  display:block;width:100%;text-align:left;padding:12px;
+  background:none;border:none;color:white;
+  font-size:12px;cursor:pointer
 }
 .start-menu button:hover{background:#333}
 
 /* NOTIFICATIONS */
 .notification{
-position:absolute;right:20px;bottom:60px;
-width:235px;padding:14px;background:#171717;
-border:1px solid #777;z-index:8000;
-font-size:11px;line-height:1.6;
-display:none
+  position:absolute;right:20px;bottom:60px;
+  width:235px;padding:14px;background:#171717;
+  border:1px solid #777;z-index:8000;
+  font-size:11px;line-height:1.6;display:none
 }
 .notification.show{display:block}
 .notification strong{display:block;margin-bottom:5px}
 
 /* RESPONSIVE */
 @media(max-width:650px){
-.topbar{padding:0 16px}
-.top-links{gap:12px}
-.top-links a{font-size:8px}
-.desktop-icons{
-left:8px;top:15px;grid-template-columns:repeat(3,70px);
-gap:8px 3px
-}
-.desktop-icon{width:70px;min-height:68px}
-.sticky-note{right:12px;top:200px;width:145px}
-.desktop-widget{right:12px;bottom:60px;width:145px}
-.window{
-left:5px!important;top:95px!important;
-width:calc(100% - 10px)!important;
-height:calc(100% - 155px)!important;
-min-width:0
-}
-.window.maximized{
-top:5px!important;left:5px!important;
-width:calc(100% - 10px)!important;
-height:calc(100% - 55px)!important
-}
-.files-sidebar{width:90px;padding:8px 4px}
-.files-main{padding:12px}
-.taskbar{padding:0 7px}
+  .topbar{padding:0 16px}
+  .top-links{gap:12px}
+  .top-links a{font-size:8px}
+  .desktop-icons{
+    left:8px;top:15px;
+    grid-template-columns:repeat(3,70px);
+    gap:8px 3px
+  }
+  .desktop-icon{width:70px;min-height:68px}
+  .sticky-note{right:12px;top:200px;width:145px}
+  .desktop-widget{right:12px;bottom:60px;width:145px}
+  .window{
+    left:5px!important;top:95px!important;
+    width:calc(100% - 10px)!important;
+    height:calc(100% - 155px)!important;
+    min-width:0
+  }
+  .window.maximized{
+    top:5px!important;left:5px!important;
+    width:calc(100% - 10px)!important;
+    height:calc(100% - 55px)!important
+  }
+  .files-sidebar{width:90px;padding:8px 4px}
+  .files-main{padding:12px}
+  .taskbar{padding:0 7px}
+  .music-library{padding:16px}
 }
 </style>
 </head>
@@ -280,39 +324,14 @@ height:calc(100% - 55px)!important
 
   <!-- DESKTOP ICONS -->
   <div class="desktop-icons">
-
-    <button class="desktop-icon" onclick="openWindow('promys')">
-      <span class="symbol">◈</span><span>PROMYS</span>
-    </button>
-
-    <button class="desktop-icon" onclick="openWindow('files')">
-      <span class="symbol">▤</span><span>MY FILES</span>
-    </button>
-
-    <button class="desktop-icon" onclick="openWindow('browser')">
-      <span class="symbol">◎</span><span>BROWSER</span>
-    </button>
-
-    <button class="desktop-icon" onclick="openWindow('calculator')">
-      <span class="symbol">▦</span><span>CALCULATOR</span>
-    </button>
-
-    <button class="desktop-icon" onclick="openWindow('music')">
-      <span class="symbol">♫</span><span>MUSIC</span>
-    </button>
-
-    <button class="desktop-icon" onclick="openWindow('calendar')">
-      <span class="symbol">▣</span><span>CALENDAR</span>
-    </button>
-
-    <button class="desktop-icon" onclick="openWindow('notes')">
-      <span class="symbol">▧</span><span>NOTES</span>
-    </button>
-
-    <button class="desktop-icon" onclick="openWindow('bin')">
-      <span class="symbol">▨</span><span>RECYCLE BIN</span>
-    </button>
-
+    <button class="desktop-icon" onclick="openWindow('promys')"><span class="symbol">◈</span><span>PROMYS</span></button>
+    <button class="desktop-icon" onclick="openWindow('files')"><span class="symbol">▤</span><span>MY FILES</span></button>
+    <button class="desktop-icon" onclick="openWindow('browser')"><span class="symbol">◎</span><span>BROWSER</span></button>
+    <button class="desktop-icon" onclick="openWindow('calculator')"><span class="symbol">▦</span><span>CALCULATOR</span></button>
+    <button class="desktop-icon" onclick="openWindow('music')"><span class="symbol">♫</span><span>MUSIC</span></button>
+    <button class="desktop-icon" onclick="openWindow('calendar')"><span class="symbol">▣</span><span>CALENDAR</span></button>
+    <button class="desktop-icon" onclick="openWindow('notes')"><span class="symbol">▧</span><span>NOTES</span></button>
+    <button class="desktop-icon" onclick="openWindow('bin')"><span class="symbol">▨</span><span>RECYCLE BIN</span></button>
   </div>
 
   <!-- STICKY NOTE -->
@@ -321,7 +340,7 @@ height:calc(100% - 55px)!important
     <p>don't forget to call back.<br><br>also where did i put that file?</p>
   </div>
 
-  <!-- DESKTOP CLOCK WIDGET -->
+  <!-- CLOCK -->
   <div class="desktop-widget">
     <div class="date" id="desktop-date"></div>
     <div class="time" id="desktop-time">00:00</div>
@@ -347,8 +366,7 @@ height:calc(100% - 55px)!important
         <button onclick="appGo()">↵</button>
       </div>
       <div class="app-frame-wrap">
-        <iframe class="app-frame" id="app-frame" title="PROMYS app"
-        src="https://promys.co.uk"></iframe>
+        <iframe class="app-frame" id="app-frame" title="PROMYS app" src="https://promys.co.uk"></iframe>
       </div>
     </div>
   </section>
@@ -393,8 +411,8 @@ height:calc(100% - 55px)!important
         <button onclick="navigateBrowser()">GO</button>
       </div>
       <iframe class="app-frame" id="browser-frame"
-      title="Browser" src="https://promys.co.uk"
-      style="height:calc(100% - 42px)"></iframe>
+        title="Browser" src="https://promys.co.uk"
+        style="height:calc(100% - 42px)"></iframe>
     </div>
   </section>
 
@@ -435,7 +453,7 @@ height:calc(100% - 55px)!important
     </div>
   </section>
 
-  <!-- MUSIC -->
+  <!-- MUSIC PLAYER WITH SPOTIFY -->
   <section class="window" id="music">
     <div class="window-bar">
       <span class="window-title">MUSIC PLAYER</span>
@@ -445,25 +463,57 @@ height:calc(100% - 55px)!important
         <button onclick="closeWindow('music')">×</button>
       </div>
     </div>
+
     <div class="window-content">
-      <div class="music-player">
-        <div class="album-art">♫</div>
-        <div class="track-title" id="track-title">NO TRACK SELECTED</div>
-        <div class="track-artist" id="track-artist">PROMYS PLAYER</div>
-        <div style="margin-top:25px;font-size:10px;color:#777">
-          MUSIC LIBRARY
+      <div class="music-library">
+
+        <div class="music-heading">
+          <div class="music-label">PROMYS MUSIC PLAYER</div>
+          <h2>CURRENT ROTATION</h2>
+          <p>three songs on repeat.</p>
         </div>
-        <div style="margin-top:12px;text-align:left">
-          <button class="action-button" style="width:100%;margin-bottom:6px"
-          onclick="selectTrack('Ambient 01','PROMYS')">01 — AMBIENT 01</button>
-          <button class="action-button" style="width:100%;margin-bottom:6px"
-          onclick="selectTrack('Late Night','PROMYS')">02 — LATE NIGHT</button>
-          <button class="action-button" style="width:100%"
-          onclick="selectTrack('Untitled','PROMYS')">03 — UNTITLED</button>
+
+        <div class="track">
+          <div class="track-number">01 / TRACK ONE</div>
+          <iframe
+            src="https://open.spotify.com/embed/track/35f8S9NVB0wwyWOATQrJJn?utm_source=generator&theme=0"
+            width="100%" height="152" frameborder="0"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy" title="PROMYS top track one">
+          </iframe>
         </div>
-        <p style="font-size:9px;color:#777;margin-top:18px">
-          TRACKS ARE CURRENTLY PLACEHOLDERS
-        </p>
+
+        <div class="track">
+          <div class="track-number">02 / TRACK TWO</div>
+          <iframe
+            src="https://open.spotify.com/embed/track/1Ad6LwiyMBJCralCXzUVJw?utm_source=generator&theme=0"
+            width="100%" height="152" frameborder="0"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy" title="PROMYS top track two">
+          </iframe>
+        </div>
+
+        <div class="track">
+          <div class="track-number">03 / TRACK THREE</div>
+          <iframe
+            src="https://open.spotify.com/embed/track/7ghKr0pCYyPPyp7t1FH8k4?utm_source=generator&theme=0"
+            width="100%" height="152" frameborder="0"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy" title="PROMYS top track three">
+          </iframe>
+        </div>
+
+        <div class="music-legal">
+          Music is embedded from Spotify for listening purposes only.
+          All music, recordings, compositions and associated rights
+          remain the property of their respective copyright owners.
+          All rights reserved.
+        </div>
+
+        <div class="music-footer">
+          SELECTED BY PROMYS · POWERED BY SPOTIFY
+        </div>
+
       </div>
     </div>
   </section>
@@ -499,8 +549,8 @@ height:calc(100% - 55px)!important
     <div class="window-content note-content">
       <h2>Untitled note</h2>
       <textarea id="personal-note" rows="10"
-      style="width:100%;resize:vertical"
-      placeholder="Write something..."></textarea>
+        style="width:100%;resize:vertical"
+        placeholder="Write something..."></textarea>
       <p style="font-size:10px;color:#777">
         Your note is saved in this browser only.
       </p>
@@ -521,8 +571,7 @@ height:calc(100% - 55px)!important
       <div class="empty-bin">
         <div style="font-size:35px;margin-bottom:15px">▨</div>
         Nothing here.
-        <br><br>
-        For now.
+        <br><br>For now.
       </div>
     </div>
   </section>
@@ -549,7 +598,7 @@ height:calc(100% - 55px)!important
     <button onclick="startOpen('calendar')">▣ &nbsp; CALENDAR</button>
   </div>
 
-  <!-- RANDOM NOTIFICATION -->
+  <!-- NOTIFICATION -->
   <div class="notification" id="notification">
     <strong id="notification-title">SYSTEM MESSAGE</strong>
     <span id="notification-text"></span>
@@ -560,7 +609,7 @@ height:calc(100% - 55px)!important
 <script>
 /* WINDOW MANAGEMENT */
 
-let highestZ = 20;
+let highestZ=20;
 
 function openWindow(id){
   const win=document.getElementById(id);
@@ -613,6 +662,7 @@ document.querySelectorAll('.window-bar').forEach(bar=>{
 
     const rect=win.getBoundingClientRect();
     const desktopRect=document.getElementById('desktop').getBoundingClientRect();
+
     initialX=rect.left-desktopRect.left;
     initialY=rect.top-desktopRect.top;
 
@@ -622,6 +672,7 @@ document.querySelectorAll('.window-bar').forEach(bar=>{
 
   bar.addEventListener('pointermove',e=>{
     if(!dragging)return;
+
     const desktop=document.getElementById('desktop');
     const maxX=desktop.clientWidth-win.offsetWidth;
     const maxY=desktop.clientHeight-win.offsetHeight-42;
@@ -705,29 +756,43 @@ const fileContents={
 
 function showFolder(name){
   const main=document.getElementById('files-main');
+
   main.innerHTML=`
-    <p style="font-size:10px;color:#888;margin-bottom:22px">LOCATION / ${name}</p>
+    <p style="font-size:10px;color:#888;margin-bottom:22px">
+      LOCATION / ${name}
+    </p>
     <div class="file-grid" id="folder-grid"></div>
   `;
 
   const grid=document.getElementById('folder-grid');
+
   (folders[name]||[]).forEach(file=>{
     const button=document.createElement('button');
     button.className='file-item';
+
     const icon=document.createElement('span');
     icon.textContent=file[0];
+
     const label=document.createElement('span');
     label.textContent=file[1];
+
     button.append(icon,label);
-    button.onclick=()=>file[2]==='PERSONAL'||file[2]==='MISC'
-      ?showFolder(file[2])
-      :openFile(file[2]);
+
+    button.onclick=()=>{
+      if(file[2]==='PERSONAL'||file[2]==='MISC'){
+        showFolder(file[2]);
+      }else{
+        openFile(file[2]);
+      }
+    };
+
     grid.appendChild(button);
   });
 }
 
 function openFile(name){
   const main=document.getElementById('files-main');
+
   if(name==='locked'){
     main.innerHTML=`
       <div class="file-preview">
@@ -770,6 +835,7 @@ function calcUpdate(){
 }
 
 function calcAdd(value){
+  if(calcValue==='ERROR')calcValue='0';
   if(calcValue==='0'&&'0123456789.'.includes(value))calcValue='';
   calcValue+=value;
   calcUpdate();
@@ -795,13 +861,6 @@ function calcCalculate(){
     calcValue='ERROR';
   }
   calcUpdate();
-}
-
-/* MUSIC PLAYER PLACEHOLDERS */
-
-function selectTrack(title,artist){
-  document.getElementById('track-title').textContent=title;
-  document.getElementById('track-artist').textContent=artist;
 }
 
 /* CALENDAR */
@@ -838,11 +897,13 @@ function renderCalendar(){
     grid.appendChild(cell);
   }
 }
+
 renderCalendar();
 
-/* NOTES - SAVED LOCALLY */
+/* NOTES — SAVED LOCALLY */
 
 const note=document.getElementById('personal-note');
+
 try{
   note.value=localStorage.getItem('promysDesktopNote')||'';
   note.addEventListener('input',()=>{
@@ -854,11 +915,15 @@ try{
 
 function appGo(){
   let address=document.getElementById('app-address').value.trim();
-  if(!/^https?:\/\//i.test(address))address='https://'+address;
+
+  if(!/^https?:\/\//i.test(address)){
+    address='https://'+address;
+  }
 
   try{
     const url=new URL(address);
     if(!['http:','https:'].includes(url.protocol))return;
+
     document.getElementById('app-frame').src=url.href;
     document.getElementById('app-address').value=url.href;
   }catch{
@@ -872,13 +937,19 @@ function appHome(){
 }
 
 function appBack(){
-  try{document.getElementById('app-frame').contentWindow.history.back();}
-  catch(e){appHome();}
+  try{
+    document.getElementById('app-frame').contentWindow.history.back();
+  }catch(e){
+    appHome();
+  }
 }
 
 function appForward(){
-  try{document.getElementById('app-frame').contentWindow.history.forward();}
-  catch(e){appHome();}
+  try{
+    document.getElementById('app-frame').contentWindow.history.forward();
+  }catch(e){
+    appHome();
+  }
 }
 
 document.getElementById('app-address').addEventListener('keydown',e=>{
@@ -889,11 +960,15 @@ document.getElementById('app-address').addEventListener('keydown',e=>{
 
 function navigateBrowser(){
   let address=document.getElementById('browser-url').value.trim();
-  if(!/^https?:\/\//i.test(address))address='https://'+address;
+
+  if(!/^https?:\/\//i.test(address)){
+    address='https://'+address;
+  }
 
   try{
     const url=new URL(address);
     if(!['http:','https:'].includes(url.protocol))return;
+
     document.getElementById('browser-frame').src=url.href;
     document.getElementById('browser-url').value=url.href;
   }catch{
@@ -909,12 +984,17 @@ document.getElementById('browser-url').addEventListener('keydown',e=>{
 
 function updateClock(){
   const now=new Date();
+
   document.getElementById('task-clock').textContent=
     now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+
   document.getElementById('desktop-time').textContent=
     now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+
   document.getElementById('desktop-date').textContent=
-    now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+    now.toLocaleDateString('en-GB',{
+      weekday:'long',day:'numeric',month:'long'
+    });
 }
 
 updateClock();
@@ -932,6 +1012,7 @@ const messages=[
 
 function showNotification(){
   const message=messages[Math.floor(Math.random()*messages.length)];
+
   document.getElementById('notification-title').textContent=message[0];
   document.getElementById('notification-text').textContent=message[1];
 
