@@ -550,8 +550,12 @@ color:black;
             <button class="filter-btn active" data-face="none">NONE</button>
             <button class="filter-btn" data-face="headhearts">HEARTS</button>
             <button class="filter-btn" data-face="cat">CAT</button>
-            <button class="filter-btn" data-face="moustache">MOUSTACHE</button>
+            <button class="filter-btn" data-face="moustache">MOUSTACHE</button><br>
             <button class="filter-btn" data-face="kisses">KISSES</button>
+            <button class="filter-btn" data-face="angry">ANGRY</button>
+            <button class="filter-btn" data-face="nerd">NERDY</button>
+            <button class="filter-btn" data-face="blush">BLUSH</button>
+          
         </div>
     </div>
 
@@ -924,7 +928,10 @@ const faceImages = {
     headhearts: new Image(),
     cat: new Image(),
     moustache: new Image(),
-    kisses: new Image()
+    kisses: new Image(),
+    angry: new Image(),
+    nerd: new Image(),
+    blush: new Image()
 };
 
 Object.entries(faceImages).forEach(([name, img]) => {
@@ -1030,10 +1037,25 @@ function drawFilter(context, width, height, landmarks) {
       if (selectedFaceFilter === "kisses") {
         drawImage(
             nose.x,
-            nose.y - faceWidth * 0.2,
+            nose.y - faceWidth * 0.15,
             faceWidth * 1.35
         );
     }
+      if (selectedFaceFilter === "angry") {
+        drawImage(
+            forehead.x,
+            forehead.y - faceWidth * 0.2,
+            faceWidth * 1.5
+        );
+    }
+        if (selectedFaceFilter === "blush") {
+        drawImage(
+            nose.x,
+            nose.y - faceWidth * 0.35,
+            faceWidth * 1.35
+        );
+    }
+  
 }
 
 function trackFace() {
