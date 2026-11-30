@@ -16,10 +16,7 @@
 <style>
 video{
     width:100%;
-    height:100%;
-    max-width:none;
-    object-fit:fill;
-    display:block;
+    max-width:800px;
     transform: scaleX(-1);
 }
 body{
@@ -214,24 +211,6 @@ transform: scaleX(1.3);
     border-radius: 18px;
     aspect-ratio: 4 / 3;
     box-shadow: 0 15px 55px #0008;
-}
-
-.camera-frame video,
-.camera-frame #faceOverlay {
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-}
-
-.camera-frame video {
-    max-width:none;
-    z-index:1;
-}
-
-.camera-frame #faceOverlay {
-    transform:scaleX(-1);
-    z-index:2;
 }
 
 button{
@@ -442,7 +421,7 @@ color:black;
         width: 100%;
         height: 100%;
         max-width: none;
-        object-fit: fill;
+        object-fit: cover;
     }
 
     .filter-options {
@@ -939,44 +918,6 @@ const video = document.getElementById("camera");
 const overlay = document.getElementById("faceOverlay");
 const ctx = overlay.getContext("2d");
 
-// Built-in SVG face-filter artwork.
-// These are embedded directly so the filters do not depend on separate
-// headhearts.png / cat.png / moustache.png files being uploaded to the website.
-const faceFilterSVGs = {
-    headhearts: `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220">
-            <g fill="#ff3d75" stroke="#fff" stroke-width="5" stroke-linejoin="round">
-                <path d="M82 104 C35 70 48 18 88 24 C112 28 122 52 125 63 C139 35 166 22 188 39 C224 68 184 112 125 157 Z"/>
-                <path d="M245 91 C208 63 221 22 253 26 C273 29 285 48 288 59 C302 36 327 27 346 42 C376 67 343 103 289 143 Z"/>
-            </g>
-            <g fill="#ff9ab8" opacity=".9">
-                <circle cx="92" cy="57" r="9"/><circle cx="258" cy="53" r="7"/>
-            </g>
-        </svg>`,
-    cat: `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
-            <g stroke="#171717" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
-                <path d="M70 115 L48 18 L145 77 Q200 50 255 77 L352 18 L330 115 Q365 165 342 222 Q315 282 200 282 Q85 282 58 222 Q35 165 70 115Z" fill="#f5f0e9"/>
-                <path d="M103 169 Q133 142 163 169" fill="none"/>
-                <path d="M237 169 Q267 142 297 169" fill="none"/>
-            </g>
-            <path d="M178 202 Q200 185 222 202 Q200 230 178 202Z" fill="#f28ca8" stroke="#171717" stroke-width="7"/>
-            <path d="M200 226 L200 242 M200 242 Q181 261 163 244 M200 242 Q219 261 237 244" fill="none" stroke="#171717" stroke-width="7" stroke-linecap="round"/>
-            <g stroke="#171717" stroke-width="6" stroke-linecap="round">
-                <path d="M150 208 L25 190 M150 225 L20 228 M250 208 L375 190 M250 225 L380 228"/>
-            </g>
-            <g fill="#f4a9bb">
-                <path d="M68 95 L60 42 L118 83Z"/><path d="M332 95 L340 42 L282 83Z"/>
-            </g>
-        </svg>`,
-    moustache: `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 180">
-            <path d="M200 91 C165 50 124 25 75 37 C30 48 14 92 40 121 C66 151 119 145 157 119 C178 105 190 91 200 91 C210 91 222 105 243 119 C281 145 334 151 360 121 C386 92 370 48 325 37 C276 25 235 50 200 91Z" fill="#171717"/>
-            <path d="M200 91 C177 67 151 52 119 52 C91 52 68 68 67 88 C66 103 83 112 103 107 C145 96 171 91 200 91Z" fill="#292929"/>
-            <path d="M200 91 C223 67 249 52 281 52 C309 52 332 68 333 88 C334 103 317 112 297 107 C255 96 229 91 200 91Z" fill="#292929"/>
-        </svg>`
-};
-
 const faceImages = {
     headhearts: new Image(),
     cat: new Image(),
@@ -984,9 +925,7 @@ const faceImages = {
 };
 
 Object.entries(faceImages).forEach(([name, img]) => {
-    img.onload = () => console.log("PROMYS face filter loaded:", name);
-    img.onerror = () => console.error("PROMYS: embedded face filter failed:", name);
-    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(faceFilterSVGs[name]);
+    img.src = "/" + name + ".png";
 });
 
 let selectedFaceFilter = "none";
