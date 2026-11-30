@@ -993,6 +993,19 @@ function drawFilter(context, width, height, landmarks) {
         right.x - left.x,
         right.y - left.y
     );
+  // EYE TRACKING
+    const leftEyeCenter = {
+        x: (point(33).x + point(133).x) / 2,
+        y: (point(33).y + point(133).y) / 2
+    };
+
+    const rightEyeCenter = {
+        x: (point(362).x + point(263).x) / 2,
+        y: (point(362).y + point(263).y) / 2
+    };
+    
+    const eyeCenterX = (leftEyeCenter.x + rightEyeCenter.x) / 2;
+    const eyeCenterY = (leftEyeCenter.y + rightEyeCenter.y) / 2;
 
     let img = faceImages[selectedFaceFilter];
 
@@ -1055,6 +1068,13 @@ function drawFilter(context, width, height, landmarks) {
             faceWidth * 1.35
         );
     }
+        if (selectedFaceFilter === "nerd") {
+          drawImage(
+              eyeCenterX,
+              eyeCenterY,
+              faceWidth * 2
+          );
+      }
   
 }
 
