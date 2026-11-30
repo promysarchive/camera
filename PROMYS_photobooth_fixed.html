@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5CMF76WP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PROMYS - PHOTOBOOTH</title>
+<link rel="icon" type="image/jpeg" href="/favicon.jpg">
+
+<style>
+video{
+    width:100%;
+    max-width:800px;
+    transform: scaleX(-1);
+}
+body{
+    background:black;
+    color:white;
+    font-family:Arial,sans-serif;
+    margin:0;
+}
+
+/* TOP NAVIGATION */
+.topbar {
+    height: 65px;
+    width: 100%;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    box-sizing: border-box;
+}
+
+.brand {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.top-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.top-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 1px;
+    transition: opacity 0.2s ease;
+}
+
+.top-links a:hover {
+    opacity: 0.5;
+}
+
+@media (max-width: 650px) {
+    .topbar {
+        height: auto;
+        min-height: 65px;
+        padding: 18px;
+        gap: 20px;
+    }
+
+    .top-links {
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 12px 16px;
+    }
+
+    .top-links a {
+        font-size: 9px;
+    }
+
+    .brand {
+        font-size: 16px;
+    }
+}
+
+.page{
+    display:flex;
+    align-items:center;
+    gap:clamp(24px, 5vw, 80px);
+    padding:5px 40px 40px 40px;
+}
+
+.camera-section{
+    flex:1 1 700px;
+    min-width:0;
+}
+
+.strip-section{
+    flex:0 0 380px;
+    width:380px;
+    min-width:320px;
+}
+
+.logo{
+text-decoration:none;
+color:white;
+font-size:120px;
+font-weight:900;
+line-height:0.82;
+font-family: Arial, sans-serif;
+transform: scaleX(1.3);
+}
+
+.camera-section{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:16px;
+
+    margin-top:30px;
+
+    position:relative;
+}
+
+.options{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+#borderCustomizer {
+    display: none;
+    width: 100%;
+    max-width: 360px;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+.border-swatches {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+.border-swatch {
+    width: 30px;
+    height: 30px;
+    min-height: 30px;
+    margin: 0;
+    padding: 0;
+    border: 2px solid rgba(255,255,255,.45);
+    border-radius: 50%;
+    cursor: pointer;
+}
+.border-swatch.active {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+#strip{
+    background:transparent;
+    padding:0;
+    display:none;
+    flex-direction:column;
+    gap:6px;
+    width:180px;
+    margin:40px auto;
+}
+
+#strip img{
+    width:100%;
+    display:block;
+    border:2px solid white;
+    box-sizing:border-box;
+}
+/* 2x2 PHOTO LAYOUT */
+#strip.grid-layout {
+    display: block !important;
+    width: 340px;
+    max-width: 100%;
+    box-sizing: border-box;
+    flex: 0 0 auto;
+}
+
+#strip.grid-layout img {
+    display:block;
+    width:100%;
+    height:auto;
+}
+
+#strip.grid-layout img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+#strip.grid-layout .branding {
+    grid-column: 1 / -1;
+}
+
+.camera-frame{
+    position:relative;
+    width: 100%;
+    overflow: hidden;
+    background: #171717;
+    border: 1px solid #343434;
+    border-radius: 18px;
+    aspect-ratio: 4 / 3;
+    box-shadow: 0 15px 55px #0008;
+}
+
+button{
+    margin-top:20px;
+background:none;
+border:1px solid white;
+color:white;
+padding:12px 24px;
+font-family:Arial,sans-serif;
+letter-spacing:2px;
+cursor:pointer;
+}
+
+button:hover{
+background:white;
+color:black;
+}
+
+.camera-box{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:20px;
+}
+
+#countdown{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:120px;
+    font-weight:900;
+    color:white;
+    display:none;
+}
+
+.flash{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:white;
+    opacity:0;
+    pointer-events:none;
+}
+
+.branding{
+    color:black;
+    font-size:24px;
+    font-weight:900;
+    letter-spacing:6px;
+    text-align:center;
+    margin-top:10px;
+    transform:scaleX(1.3);
+}
+
+.strip-section{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:20px;
+}
+
+/* PROMYS FILTER SELECTION */
+.filter-options {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.control-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+}
+
+.control-label {
+    color: #777;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    align-self: flex-start;
+    margin-bottom: 2px;
+}
+
+.filter-btn {
+    margin: 0;
+    padding: 11px 15px;
+    min-height: 38px;
+    background: transparent;
+    border: 1px solid #444;
+    border-radius: 4px;
+    color: #aaa;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.filter-btn:hover {
+    background: #252525;
+    color: white;
+    border-color: #888;
+}
+
+.filter-btn.active {
+    background: #f2f0e9;
+    color: #111;
+    border-color: #f2f0e9;
+}
+
+.layout-options .filter-btn {
+    flex: 1;
+    max-width: 180px;
+}
+
+.filter-selection .filter-btn,
+.face-filters .filter-btn {
+    flex: 1 1 auto;
+}
+
+.camera-frame.y2k-grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.18;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+    mix-blend-mode: soft-light;
+}
+.camera-frame.analogue-grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.30;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+    mix-blend-mode: soft-light;
+}
+
+/* REFERENCE-INSPIRED CAMERA TEXTURES */
+.camera-frame.afterhours-look::after,
+.camera-frame.nightshot-look::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+    mix-blend-mode: soft-light;
+}
+.camera-frame.afterhours-look::after { opacity: .24; }
+.camera-frame.nightshot-look::after { opacity: .62; }
+
+    #faceOverlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    transform: scaleX(-1);
+}
+
+/* PROMYS MOBILE LAYOUT */
+@media (max-width: 650px) {
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        overflow-x: hidden;
+    }
+
+    .page {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        width: 100%;
+        padding: 10px 16px 40px;
+    }
+
+    .camera-section {
+        flex: none;
+        width: 100%;
+        max-width: 520px;
+        margin-top: 15px;
+        gap: 16px;
+    }
+
+    .camera-frame {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+    }
+
+    video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: cover;
+    }
+
+    .filter-options {
+        width: 100%;
+        gap: 7px;
+    }
+
+    .control-group {
+        gap: 8px;
+    }
+
+    .control-label {
+        font-size: 9px;
+    }
+
+    .filter-btn {
+        padding: 11px 10px;
+        min-height: 40px;
+        font-size: 9px;
+        letter-spacing: 0.5px;
+    }
+
+    .filter-selection .filter-btn,
+    .face-filters .filter-btn {
+        flex: 1 1 28%;
+    }
+
+    #snap {
+        width: 100%;
+        max-width: 320px;
+        min-height: 48px;
+    }
+
+    .strip-section {
+        flex: none;
+        width: 100%;
+        min-width: 0;
+        gap: 12px;
+    }
+
+    #strip {
+        max-width: 100%;
+        margin: 10px auto;
+    }
+
+    #strip.grid-layout {
+        width: min(340px, 100%);
+    }
+
+    .strip-section button {
+        min-width: 140px;
+        min-height: 44px;
+    }
+
+    #countdown {
+        font-size: 80px;
+    }
+
+    .branding {
+        font-size: 20px;
+    }
+}
+   
+</style>
+
+</head>
+<body>
+<header class="topbar">
+    <a href="index.html" class="brand">PROMYS</a>
+
+    <nav class="top-links">
+        <a href="index.html">HOME</a>
+        <a href="archive.html">ARCHIVE</a>
+        <a href="photobooth.html">PHOTOBOOTH</a>
+        <a href="unsaid.html">UNSAID</a>
+    </nav>
+</header>
+    
+<div class="page">
+
+
+    <div class="camera-section">
+
+    <div class="camera-frame">
+        <video id="camera" autoplay playsinline></video>
+        <canvas id="faceOverlay"></canvas>
+        <div id="flash" class="flash"></div>
+    </div>
+      
+    <!-- 01 / FORMAT -->
+    <div class="control-group">
+        <span class="control-label">01 / FORMAT</span>
+
+        <div class="filter-options layout-options">
+            <button class="filter-btn active" data-layout="vertical">
+                VERTICAL
+            </button>
+
+            <button class="filter-btn" data-layout="grid">
+                2 × 2 GRID
+            </button>
+        </div>
+    </div>
+
+    <!-- 02 / FILTER -->
+    <div class="control-group">
+        <span class="control-label">02 / FILTER</span>
+
+        <div class="filter-options filter-selection">
+            <button class="filter-btn active" data-filter="original">ORIGINAL</button>
+            <button class="filter-btn" data-filter="y2k">Y2K</button>
+            <button class="filter-btn" data-filter="pink">PINK</button>
+            <button class="filter-btn" data-filter="black">B&W</button>
+            <button class="filter-btn" data-filter="analogue">ANALOGUE</button>
+<button class="filter-btn" data-filter="afterhours">AFTER HOURS</button>
+            <button class="filter-btn" data-filter="nightshot">NIGHTSHOT</button>
+        </div>
+    </div>
+
+    <!-- 03 / EXTRAS -->
+    <div class="control-group">
+        <span class="control-label">03 / EXTRAS</span>
+
+        <div class="filter-options face-filters">
+            <button class="filter-btn active" data-face="none">NONE</button>
+            <button class="filter-btn" data-face="headhearts">HEARTS</button>
+            <button class="filter-btn" data-face="cat">CAT</button>
+            <button class="filter-btn" data-face="moustache">MOUSTACHE</button><br>
+            <button class="filter-btn" data-face="kisses">KISSES</button>
+            <button class="filter-btn" data-face="angry">ANGRY</button>
+            <button class="filter-btn" data-face="nerd">NERDY</button>
+            <button class="filter-btn" data-face="blush">BLUSH</button>
+          
+        </div>
+    </div>
+
+    <button id="snap">TAKE PHOTO</button>
+
+</div>
+
+<div class="strip-section">
+
+    <div id="strip"></div>
+
+    <div id="borderCustomizer">
+        <span class="control-label">04 / BORDER COLOUR</span>
+        <div class="border-swatches">
+            <button class="border-swatch active" data-border="#ffffff" style="background:#ffffff" aria-label="White border" title="White"></button>
+            <button class="border-swatch" data-border="#111111" style="background:#111111" aria-label="Black border" title="Black"></button>
+            <button class="border-swatch" data-border="#e84b68" style="background:#e84b68" aria-label="Red border" title="Red"></button>
+            <button class="border-swatch" data-border="#f3a6c8" style="background:#f3a6c8" aria-label="Pink border" title="Pink"></button>
+            <button class="border-swatch" data-border="#568bd8" style="background:#568bd8" aria-label="Blue border" title="Blue"></button>
+            <button class="border-swatch" data-border="#9a75c9" style="background:#9a75c9" aria-label="Purple border" title="Purple"></button>
+            <button class="border-swatch" data-border="#6f9d78" style="background:#6f9d78" aria-label="Green border" title="Green"></button>
+            <button class="border-swatch" data-border="#e7c75a" style="background:#e7c75a" aria-label="Yellow border" title="Yellow"></button>
+        </div>
+    </div>
+
+    <button id="download">DOWNLOAD</button>
+    <button id="retake" style="display:none;">RETAKE</button>
+</div>
+
+</div>
+
+<div id="countdown"></div>
+
+<canvas id="photo" style="display:none;"></canvas>
+<canvas id="finalStrip" style="display:none;"></canvas>
+    
+<script>
+    
+navigator.mediaDevices.getUserMedia({ video: true })
+.then(function(stream) {
+    document.getElementById("camera").srcObject = stream;
+})
+.catch(function(error) {
+    console.log(error);
+});
+
+let photos = [];
+let finalImage = "";
+let selectedLayout = "vertical";
+let selectedBorderColor = "#ffffff";
+
+// PHOTO LAYOUT SELECTION
+document.querySelectorAll("[data-layout]").forEach(button => {
+    button.addEventListener("click", function() {
+        selectedLayout = this.dataset.layout;
+
+        document.querySelectorAll("[data-layout]").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        this.classList.add("active");
+    });
+});
+    document.getElementById("download").addEventListener("click", function() {
+
+    if (finalImage === "") {
+        alert("Take photos first!");
+        return;
+    }
+
+    const link = document.createElement("a");
+
+    link.href = finalImage;
+    link.download = "promys-photobooth.png";
+
+    link.click();
+    
+});
+document.getElementById("retake").addEventListener("click", function() {
+
+    const confirmRetake = confirm(
+        "WARNING: All 4 photos will be permanently deleted and cannot be recovered. Are you sure you want to retake?"
+    );
+
+    if (!confirmRetake) {
+        return;
+    }
+
+    photos = [];
+    finalImage = "";
+    selectedBorderColor = "#ffffff";
+    document.querySelectorAll("[data-border]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.border === "#ffffff");
+    });
+    document.getElementById("borderCustomizer").style.display = "none";
+
+    document.getElementById("strip").innerHTML = "";
+    document.getElementById("strip").style.display = "none";
+    document.getElementById("retake").style.display = "none";
+    document.getElementById("snap").style.display = "inline-block";
+
+});
+    
+    
+let stripRenderVersion = 0;
+
+function renderFinalStrip() {
+    const thisRender = ++stripRenderVersion;
+    const finalCanvas = document.getElementById("finalStrip");
+    const finalContext = finalCanvas.getContext("2d");
+
+    if (selectedLayout === "grid") {
+        finalCanvas.width = 620;
+        finalCanvas.height = 560;
+    } else {
+        finalCanvas.width = 300;
+        finalCanvas.height = 980;
+    }
+
+    // Use the selected colour for the entire frame, including every gap and the footer.
+    finalContext.fillStyle = selectedBorderColor;
+    finalContext.fillRect(0, 0, finalCanvas.width, finalCanvas.height);
+
+    Promise.all(photos.map(photo => new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.src = photo;
+    }))).then(images => {
+        // Ignore an older image-load callback if another colour was selected meanwhile.
+        if (thisRender !== stripRenderVersion) return;
+
+        if (selectedLayout === "grid") {
+            const positions = [[10, 10], [320, 10], [10, 240], [320, 240]];
+            positions.forEach(([x, y], index) => {
+                finalContext.fillStyle = selectedBorderColor;
+                finalContext.fillRect(x - 4, y - 4, 298, 225.5);
+                finalContext.drawImage(images[index], x, y, 290, 217.5);
+            });
+
+            finalContext.fillStyle = selectedBorderColor.toLowerCase() === "#111111" ? "white" : "black";
+            finalContext.font = "bold 30px Arial";
+            finalContext.textAlign = "center";
+            finalContext.fillText("PROMYS", 310, 520);
+        } else {
+            const positions = [10, 240, 470, 700];
+            positions.forEach((y, index) => {
+                finalContext.fillStyle = selectedBorderColor;
+                finalContext.fillRect(6, y - 4, 288, 218);
+                finalContext.drawImage(images[index], 10, y, 280, 210);
+            });
+
+            finalContext.fillStyle = selectedBorderColor.toLowerCase() === "#111111" ? "white" : "black";
+            finalContext.font = "bold 30px Arial";
+            finalContext.textAlign = "center";
+            finalContext.fillText("PROMYS", 150, 940);
+        }
+
+        finalImage = finalCanvas.toDataURL("image/png");
+        const strip = document.getElementById("strip");
+        strip.classList.toggle("grid-layout", selectedLayout === "grid");
+        strip.style.display = "block";
+        strip.innerHTML = `<img src="${finalImage}" alt="Your PROMYS photobooth strip" style="display:block;width:100%;height:auto;border:0;">`;
+    });
+}
+
+document.querySelectorAll("[data-border]").forEach(button => {
+    button.addEventListener("click", function() {
+        selectedBorderColor = this.dataset.border;
+        document.querySelectorAll("[data-border]").forEach(btn => btn.classList.remove("active"));
+        this.classList.add("active");
+        if (photos.length === 4) renderFinalStrip();
+    });
+});
+
+document.getElementById("snap").addEventListener("click", function() {
+
+    document.getElementById("countdown").style.display = "block";
+
+    document.getElementById("countdown").textContent = "3";
+
+    setTimeout(function() {
+        document.getElementById("countdown").textContent = "2";
+    }, 1000);
+
+    setTimeout(function() {
+        document.getElementById("countdown").textContent = "1";
+    }, 2000);
+
+   setTimeout(function() {
+
+    document.getElementById("flash").style.opacity = "1";
+
+    setTimeout(function() {
+        document.getElementById("flash").style.opacity = "0";
+    }, 150);
+     
+    const video = document.getElementById("camera");
+const canvas = document.getElementById("photo");
+
+canvas.width = video.videoWidth;
+canvas.height = video.videoHeight;
+
+const context = canvas.getContext("2d");
+
+context.save();
+context.scale(-1, 1);
+
+context.filter = filters[selectedFilter];
+
+context.drawImage(
+    video,
+    -canvas.width,
+    0,
+    canvas.width,
+    canvas.height
+);
+
+context.filter = "none";
+
+context.restore();
+
+
+    if (window.drawPromysFaceFilter) {
+    window.drawPromysFaceFilter(
+        context,
+        canvas.width,
+        canvas.height
+    );
+}
+
+// REALISTIC NIGHT-VISION: green phosphor, sensor noise and scanlines.
+if (selectedFilter === "nightshot") {
+    const frame = context.getImageData(0, 0, canvas.width, canvas.height);
+    const data = frame.data;
+
+    for (let i = 0; i < data.length; i += 4) {
+        const rawAverage = (data[i] + data[i + 1] + data[i + 2]) / 3;
+        const average = Math.max(0, Math.min(255, (rawAverage - 128) * 1.4 + 128));
+
+        // Slightly softer phosphor green, with a touch of neutral detail.
+        data[i] = Math.min(255, average * 0.16);
+        data[i + 1] = Math.min(255, average * 1.48);
+        data[i + 2] = Math.min(255, average * 0.14);
+
+        const noise = (Math.random() - 0.5) * 38;
+        data[i + 1] = Math.max(0, Math.min(255, data[i + 1] + noise));
+    }
+
+    // Darken every second scanline in the green phosphor channel.
+    for (let y = 0; y < canvas.height; y += 2) {
+        for (let x = 0; x < canvas.width; x++) {
+            const index = (y * canvas.width + x) * 4;
+            data[index + 1] *= 0.7;
+        }
+    }
+
+    context.putImageData(frame, 0, 0);
+}
+
+// FILM / DIGITAL CAMERA TEXTURE ON THE SAVED PHOTO
+if (["analogue", "afterhours"].includes(selectedFilter)) {
+    const imageData = context.getImageData(
+        0, 0, canvas.width, canvas.height
+    );
+    const pixels = imageData.data;
+
+    let grainStrength = 22;
+    if (selectedFilter === "afterhours") grainStrength = 24;
+
+    for (let i = 0; i < pixels.length; i += 4) {
+        const grain = (Math.random() - 0.5) * grainStrength;
+        let redNoise = grain;
+        let greenNoise = grain;
+        let blueNoise = grain;
+
+        if (selectedFilter === "webcam") {
+            redNoise += (Math.random() - 0.5) * 24;
+            blueNoise += (Math.random() - 0.5) * 30;
+        } else if (false) {
+            redNoise *= 0.55;
+            greenNoise += (Math.random() - 0.5) * 18;
+            blueNoise *= 0.65;
+        }
+
+        pixels[i] = Math.max(0, Math.min(255, pixels[i] + redNoise));
+        pixels[i + 1] = Math.max(0, Math.min(255, pixels[i + 1] + greenNoise));
+        pixels[i + 2] = Math.max(0, Math.min(255, pixels[i + 2] + blueNoise));
+    }
+
+    context.putImageData(imageData, 0, 0);
+
+}
+
+photos.push(canvas.toDataURL("image/png"));
+
+console.log("Photos taken:", photos.length);
+
+if (photos.length < 4) {
+    setTimeout(function() {
+        document.getElementById("snap").click();
+    }, 3000);
+}
+
+if (photos.length === 4) {
+ 
+renderFinalStrip();
+    document.getElementById("borderCustomizer").style.display = "flex";
+    document.getElementById("snap").style.display = "none";
+    document.getElementById("retake").style.display = "inline-block";
+       
+document.getElementById("countdown").style.display = "none";
+
+}
+
+}, 3000);
+
+});
+
+const video = document.getElementById("camera");
+const filterButtons = document.querySelectorAll("[data-filter]");
+
+const filters = {
+    original: "none",
+    y2k: "saturate(1.4) sepia(0.12) contrast(1.08) brightness(1.3)",
+    pink: "saturate(1.3) sepia(0.08) hue-rotate(320deg) brightness(1.15)",
+    black: "grayscale(1) contrast(1.15)",
+    analogue: "sepia(0.75) saturate(0.55) contrast(1.25) brightness(0.9) grayscale(0.2)",
+    afterhours: "sepia(0.42) saturate(2.45) contrast(1.10) brightness(1.22) hue-rotate(-5deg)",
+    nightshot: "grayscale(1) sepia(1) saturate(3.6) hue-rotate(65deg) contrast(1.45) brightness(1.08)"
+};
+
+let selectedFilter = "original";
+
+filterButtons.forEach(button => {
+    button.addEventListener("click", function() {
+        selectedFilter = this.dataset.filter;
+
+        video.style.filter = filters[selectedFilter];
+
+document.querySelector(".camera-frame").classList.toggle(
+    "y2k-grain",
+    selectedFilter === "y2k"
+);
+document.querySelector(".camera-frame").classList.toggle(
+    "analogue-grain",
+    selectedFilter === "analogue"
+);
+
+const frame = document.querySelector(".camera-frame");
+frame.classList.toggle("afterhours-look", selectedFilter === "afterhours");
+frame.classList.toggle("nightshot-look", selectedFilter === "nightshot");
+
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        this.classList.add("active");
+    });
+});
+    
+</script>
+ <script type="module">
+import {
+    FaceLandmarker,
+    FilesetResolver
+} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/vision_bundle.mjs";
+
+const video = document.getElementById("camera");
+const overlay = document.getElementById("faceOverlay");
+const ctx = overlay.getContext("2d");
+
+const faceImages = {
+    headhearts: new Image(),
+    cat: new Image(),
+    moustache: new Image(),
+    kisses: new Image(),
+    angry: new Image(),
+    nerd: new Image(),
+    blush: new Image()
+};
+
+Object.entries(faceImages).forEach(([name, img]) => {
+    img.src = "/" + name + ".png";
+});
+
+let selectedFaceFilter = "none";
+let latestFaces = [];
+let faceLandmarker = null;
+
+document.querySelectorAll("[data-face]").forEach(button => {
+    button.addEventListener("click", () => {
+        selectedFaceFilter = button.dataset.face;
+
+        document.querySelectorAll("[data-face]").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+    });
+});
+
+async function setupFaceTracking() {
+    const vision = await FilesetResolver.forVisionTasks(
+        "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/wasm"
+    );
+
+    faceLandmarker = await FaceLandmarker.createFromOptions(
+        vision,
+        {
+            baseOptions: {
+                modelAssetPath:
+                    "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"
+            },
+            runningMode: "VIDEO",
+            numFaces: 6
+        }
+    );
+
+    console.log("PROMYS face tracking ready!");
+
+    requestAnimationFrame(trackFace);
+}
+
+function drawFilter(context, width, height, landmarks, mirrorX = false) {
+    if (!landmarks || selectedFaceFilter === "none") return;
+
+    // Live preview uses the original landmark direction.
+    // Saved photos are mirrored, so flip landmark X only for the saved image.
+    const point = index => ({
+        x: (mirrorX ? 1 - landmarks[index].x : landmarks[index].x) * width,
+        y: landmarks[index].y * height
+    });
+
+    const left = point(234);
+    const right = point(454);
+    const nose = point(1);
+    const forehead = point(10);
+
+    const faceWidth = Math.hypot(
+        right.x - left.x,
+        right.y - left.y
+    );
+  // EYE TRACKING
+    const leftEyeCenter = {
+        x: (point(33).x + point(133).x) / 2,
+        y: (point(33).y + point(133).y) / 2
+    };
+
+    const rightEyeCenter = {
+        x: (point(362).x + point(263).x) / 2,
+        y: (point(362).y + point(263).y) / 2
+    };
+    
+    const eyeCenterX = (leftEyeCenter.x + rightEyeCenter.x) / 2;
+    const eyeCenterY = (leftEyeCenter.y + rightEyeCenter.y) / 2;
+
+    let img = faceImages[selectedFaceFilter];
+
+    if (!img.complete || !img.naturalWidth) return;
+
+    const drawImage = (centerX, centerY, drawWidth) => {
+        const ratio = img.naturalHeight / img.naturalWidth;
+        const drawHeight = drawWidth * ratio;
+
+        context.drawImage(
+            img,
+            centerX - drawWidth / 2,
+            centerY - drawHeight / 2,
+            drawWidth,
+            drawHeight
+        );
+    };
+
+    if (selectedFaceFilter === "headhearts") {
+        drawImage(
+            forehead.x,
+            forehead.y - faceWidth * 0.3,
+            faceWidth * 1.5
+        );
+    }
+
+    if (selectedFaceFilter === "cat") {
+        drawImage(
+            nose.x,
+            nose.y - faceWidth * 0.2,
+            faceWidth * 2.5
+        );
+    }
+    
+    if (selectedFaceFilter === "moustache") {
+        drawImage(
+            nose.x,
+            nose.y + faceWidth * 0.13,
+            faceWidth * 0.9
+        );
+    }
+      if (selectedFaceFilter === "kisses") {
+        drawImage(
+            nose.x,
+            nose.y - faceWidth * 0.15,
+            faceWidth * 1.35
+        );
+    }
+      if (selectedFaceFilter === "angry") {
+        drawImage(
+            forehead.x,
+            forehead.y - faceWidth * 0.2,
+            faceWidth * 1.5
+        );
+    }
+        if (selectedFaceFilter === "blush") {
+        drawImage(
+            nose.x,
+            nose.y - faceWidth * 0.09,
+            faceWidth * 1.35
+        );
+    }
+        if (selectedFaceFilter === "nerd") {
+          drawImage(
+              eyeCenterX,
+              eyeCenterY,
+              faceWidth * 2
+          );
+      }
+  
+}
+
+function trackFace() {
+    if (
+        video.readyState >= 2 &&
+        faceLandmarker
+    ) {
+        if (
+            overlay.width !== video.videoWidth ||
+            overlay.height !== video.videoHeight
+        ) {
+            overlay.width = video.videoWidth;
+            overlay.height = video.videoHeight;
+        }
+
+        const results = faceLandmarker.detectForVideo(
+            video,
+            performance.now()
+        );
+
+        ctx.clearRect(0, 0, overlay.width, overlay.height);
+
+        latestFaces = results.faceLandmarks || [];
+
+latestFaces.forEach(landmarks => {
+    drawFilter(
+        ctx,
+        overlay.width,
+        overlay.height,
+        landmarks
+    );
+});
+    }
+
+    requestAnimationFrame(trackFace);
+}
+
+window.drawPromysFaceFilter = function(context, width, height) {
+    latestFaces.forEach(landmarks => {
+        // The photo itself is mirrored before the face filter is drawn.
+        // Mirror the landmark X coordinates too, so the filter stays aligned.
+        drawFilter(context, width, height, landmarks, true);
+    });
+};
+
+setupFaceTracking();
+</script>
+</body>
+</html>
