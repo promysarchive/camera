@@ -976,11 +976,13 @@ async function setupFaceTracking() {
     requestAnimationFrame(trackFace);
 }
 
-function drawFilter(context, width, height, landmarks) {
+function drawFilter(context, width, height, landmarks, mirrorX = false) {
     if (!landmarks || selectedFaceFilter === "none") return;
 
+    // Live preview uses the original landmark direction.
+    // Saved photos are mirrored, so flip landmark X only for the saved image.
     const point = index => ({
-        x: landmarks[index].x * width,
+        x: (mirrorX ? 1 - landmarks[index].x : landmarks[index].x) * width,
         y: landmarks[index].y * height
     });
 
@@ -1115,7 +1117,9 @@ latestFaces.forEach(landmarks => {
 
 window.drawPromysFaceFilter = function(context, width, height) {
     latestFaces.forEach(landmarks => {
-        drawFilter(context, width, height, landmarks);
+        // The photo itself is mirrored before the face filter is drawn.
+        // Mirror the landmark X coordinates too, so the filter stays aligned.
+        drawFilter(context, width, height, landmarks, true);
     });
 };
 
