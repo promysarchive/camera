@@ -537,7 +537,7 @@ color:black;
             <button class="filter-btn" data-filter="pink">PINK</button>
             <button class="filter-btn" data-filter="black">B&W</button>
             <button class="filter-btn" data-filter="analogue">ANALOGUE</button>
-<button class="filter-btn" data-filter="afterhours">AFTER HOURS</button>
+            <button class="filter-btn" data-filter="afterhours">AFTER HOURS</button>
             <button class="filter-btn" data-filter="nightshot">NIGHTSHOT</button>
         </div>
     </div>
@@ -550,11 +550,13 @@ color:black;
             <button class="filter-btn active" data-face="none">NONE</button>
             <button class="filter-btn" data-face="headhearts">HEARTS</button>
             <button class="filter-btn" data-face="cat">CAT</button>
-            <button class="filter-btn" data-face="moustache">MOUSTACHE</button><br>
+            <button class="filter-btn" data-face="moustache">MOUSTACHE</button>
+            <br>
             <button class="filter-btn" data-face="kisses">KISSES</button>
             <button class="filter-btn" data-face="angry">ANGRY</button>
             <button class="filter-btn" data-face="nerd">NERDY</button>
             <button class="filter-btn" data-face="blush">BLUSH</button>
+            <button class="filter-btn" data-face="cowboy">COWBOY</button>
           
         </div>
     </div>
@@ -931,7 +933,8 @@ const faceImages = {
     kisses: new Image(),
     angry: new Image(),
     nerd: new Image(),
-    blush: new Image()
+    blush: new Image(),
+    cowboy: new Image()
 };
 
 Object.entries(faceImages).forEach(([name, img]) => {
@@ -1033,7 +1036,13 @@ function drawFilter(context, width, height, landmarks, mirrorX = false) {
             faceWidth * 1.5
         );
     }
-
+    if (selectedFaceFilter === "cowboy") {
+        drawImage(
+            forehead.x,
+            forehead.y - faceWidth * 0.3,
+            faceWidth * 1.5
+        );
+    }
     if (selectedFaceFilter === "cat") {
         drawImage(
             nose.x,
