@@ -486,6 +486,48 @@ color:black;
     }
 }
    
+
+/* STICKER EDITOR */
+.sticker-panel {
+    display:none;
+    width:100%;
+    max-width:380px;
+    flex-direction:column;
+    gap:12px;
+    margin-top:8px;
+}
+.sticker-panel.visible { display:flex; }
+.sticker-tabs { display:flex; gap:8px; justify-content:center; }
+.sticker-tab {
+    margin:0; padding:9px 14px; min-height:36px;
+    border:1px solid #444; background:transparent; color:#aaa;
+    font-size:10px; letter-spacing:1px; cursor:pointer;
+}
+.sticker-tab.active { background:#f2f0e9; color:#111; border-color:#f2f0e9; }
+.sticker-library { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.sticker-choice {
+    width:76px; height:88px; margin:0; padding:5px;
+    border:1px solid #444; background:#171717; border-radius:8px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:4px; color:#ddd; font-size:9px; letter-spacing:.5px;
+}
+.sticker-choice img { max-width:100%; max-height:62px; object-fit:contain; }
+.sticker-tools { display:flex; justify-content:center; gap:7px; flex-wrap:wrap; }
+.sticker-tools button { margin:0; padding:9px 12px; font-size:10px; letter-spacing:1px; }
+#stickerHint { color:#888; font-size:10px; text-align:center; line-height:1.5; }
+.sticker-stage { position:relative; width:100%; line-height:0; touch-action:pan-y; }
+.sticker-stage > img.strip-base { width:100%; height:auto; display:block; border:0; }
+.strip-sticker {
+    position:absolute; height:auto; max-width:none; cursor:grab;
+    user-select:none; -webkit-user-drag:none; touch-action:none;
+    transform-origin:center center; filter:drop-shadow(0 2px 3px #0008);
+}
+.strip-sticker.selected { outline:1px dashed rgba(255,255,255,.8); outline-offset:2px; }
+@media (max-width:650px) {
+    .sticker-panel { max-width:100%; }
+    .sticker-tools button { min-height:40px; }
+}
+
 </style>
 
 </head>
@@ -583,6 +625,28 @@ color:black;
         </div>
     </div>
 
+
+    <div id="stickerPanel" class="sticker-panel">
+        <div class="sticker-library" id="stickerLibrary">
+            <button type="button" class="sticker-choice" data-sticker="sen">
+                <img src="sen.png" alt="Black hoodie character sticker">
+                <span>SEN</span>
+            </button>
+
+            <button type="button" class="sticker-choice" data-sticker="diogo">
+                <img src="diogo.png" alt="Green shirt character sticker">
+                <span>DIOGO</span>
+            </button>
+        </div>
+
+        <div class="sticker-tools">
+    <button type="button" id="stickerSmaller">− SIZE</button>
+    <button type="button" id="stickerLarger">+ SIZE</button>
+    <button type="button" id="stickerRotate">ROTATE</button>
+    <button type="button" id="stickerDelete">REMOVE</button>
+</div>
+
+<div id="stickerHint">Choose a sticker, then drag it around your photo strip. Stickers are included in your download.</div>
     <button id="download">DOWNLOAD</button>
     <button id="retake" style="display:none;">RETAKE</button>
 </div>
@@ -648,6 +712,10 @@ document.getElementById("retake").addEventListener("click", function() {
 
     photos = [];
     finalImage = "";
+    stripStickers.length = 0;
+    selectedStickerId = null;
+    nextStickerId = 1;
+    document.getElementById("stickerPanel").classList.remove("visible");
     selectedBorderColor = "#ffffff";
     document.querySelectorAll("[data-border]").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.border === "#ffffff");
@@ -662,7 +730,112 @@ document.getElementById("retake").addEventListener("click", function() {
 });
     
     
+
 let stripRenderVersion = 0;
+const stickerAssets = {
+    sen: "sen.png",
+    diogo: "diogo.png"
+};
+const stickerImages = {};
+const stripStickers = [];
+let selectedStickerId = null;
+let nextStickerId = 1;
+
+Object.entries(stickerAssets).forEach(([name, src]) => {
+    const image = new Image();
+    image.src = src;
+    stickerImages[name] = image;
+});
+
+function renderStickerOverlay() {
+    const stage = document.querySelector(".sticker-stage");
+    if (!stage) return;
+    stage.querySelectorAll(".strip-sticker").forEach(el => el.remove());
+
+    stripStickers.forEach(sticker => {
+        const image = document.createElement("img");
+        image.className = "strip-sticker" + (sticker.id === selectedStickerId ? " selected" : "");
+        image.src = stickerAssets[sticker.name];
+        image.alt = sticker.name + " sticker";
+        image.draggable = false;
+        image.style.left = (sticker.x * 100) + "%";
+        image.style.top = (sticker.y * 100) + "%";
+        image.style.width = (sticker.w * 100) + "%";
+        image.style.transform = `translate(-50%, -50%) rotate(${sticker.rotation}deg)`;
+        image.addEventListener("pointerdown", event => {
+            event.preventDefault();
+            event.stopPropagation();
+            selectedStickerId = sticker.id;
+            renderStickerOverlay();
+            const active = stage.querySelector(`.strip-sticker[data-id="${sticker.id}"]`) || 
+                [...stage.querySelectorAll(".strip-sticker")].find(el => el.alt === image.alt);
+            const rect = stage.getBoundingClientRect();
+            const startX = event.clientX;
+            const startY = event.clientY;
+            const originX = sticker.x;
+            const originY = sticker.y;
+            const move = e => {
+                sticker.x = Math.max(0.03, Math.min(0.97, originX + (e.clientX - startX) / rect.width));
+                sticker.y = Math.max(0.02, Math.min(0.98, originY + (e.clientY - startY) / rect.height));
+                if (active) {
+                    active.style.left = (sticker.x * 100) + "%";
+                    active.style.top = (sticker.y * 100) + "%";
+                }
+            };
+            const up = () => {
+                window.removeEventListener("pointermove", move);
+                window.removeEventListener("pointerup", up);
+                renderFinalStrip();
+            };
+            window.addEventListener("pointermove", move);
+            window.addEventListener("pointerup", up, { once:true });
+        });
+        image.dataset.id = sticker.id;
+        stage.appendChild(image);
+    });
+}
+
+function addStripSticker(name) {
+    const sticker = {
+        id: nextStickerId++,
+        name,
+        x: 0.5,
+        y: 0.5,
+        w: selectedLayout === "grid" ? 0.30 : 0.48,
+        rotation: 0
+    };
+    stripStickers.push(sticker);
+    selectedStickerId = sticker.id;
+    renderFinalStrip();
+}
+
+function getSelectedSticker() {
+    return stripStickers.find(sticker => sticker.id === selectedStickerId);
+}
+
+function drawStripStickers(context, width, height) {
+    return Promise.all(stripStickers.map(sticker => new Promise(resolve => {
+        const img = stickerImages[sticker.name];
+        if (!img) return resolve();
+        const draw = () => {
+            const x = sticker.x * width;
+            const y = sticker.y * height;
+            const drawWidth = sticker.w * width;
+            const drawHeight = drawWidth * (img.naturalHeight / img.naturalWidth);
+            context.save();
+            context.translate(x, y);
+            context.rotate(sticker.rotation * Math.PI / 180);
+            context.drawImage(img, -drawWidth / 2, -drawHeight / 2, drawWidth, drawHeight);
+            context.restore();
+            resolve();
+        };
+        if (img.complete && img.naturalWidth) draw();
+        else {
+            img.onload = draw;
+            img.onerror = () => resolve();
+        }
+    })));
+}
 
 function renderFinalStrip() {
     const thisRender = ++stripRenderVersion;
@@ -715,11 +888,16 @@ function renderFinalStrip() {
             finalContext.fillText("PROMYS", 150, 940);
         }
 
-        finalImage = finalCanvas.toDataURL("image/png");
-        const strip = document.getElementById("strip");
-        strip.classList.toggle("grid-layout", selectedLayout === "grid");
-        strip.style.display = "block";
-        strip.innerHTML = `<img src="${finalImage}" alt="Your PROMYS photobooth strip" style="display:block;width:100%;height:auto;border:0;">`;
+        const cleanStripImage = finalCanvas.toDataURL("image/png");
+        drawStripStickers(finalContext, finalCanvas.width, finalCanvas.height).then(() => {
+            if (thisRender !== stripRenderVersion) return;
+            finalImage = finalCanvas.toDataURL("image/png");
+            const strip = document.getElementById("strip");
+            strip.classList.toggle("grid-layout", selectedLayout === "grid");
+            strip.style.display = "block";
+            strip.innerHTML = `<div class="sticker-stage"><img class="strip-base" src="${cleanStripImage}" alt="Your PROMYS photobooth strip"></div>`;
+            renderStickerOverlay();
+        });
     });
 }
 
@@ -730,6 +908,29 @@ document.querySelectorAll("[data-border]").forEach(button => {
         this.classList.add("active");
         if (photos.length === 4) renderFinalStrip();
     });
+});
+
+
+document.querySelectorAll("[data-sticker]").forEach(button => {
+    button.addEventListener("click", () => addStripSticker(button.dataset.sticker));
+});
+document.getElementById("stickerSmaller").addEventListener("click", () => {
+    const sticker = getSelectedSticker();
+    if (sticker) { sticker.w = Math.max(0.10, sticker.w - 0.04); renderFinalStrip(); }
+});
+document.getElementById("stickerLarger").addEventListener("click", () => {
+    const sticker = getSelectedSticker();
+    if (sticker) { sticker.w = Math.min(0.75, sticker.w + 0.04); renderFinalStrip(); }
+});
+document.getElementById("stickerRotate").addEventListener("click", () => {
+    const sticker = getSelectedSticker();
+    if (sticker) { sticker.rotation = (sticker.rotation + 15) % 360; renderFinalStrip(); }
+});
+document.getElementById("stickerDelete").addEventListener("click", () => {
+    const index = stripStickers.findIndex(sticker => sticker.id === selectedStickerId);
+    if (index !== -1) stripStickers.splice(index, 1);
+    selectedStickerId = null;
+    renderFinalStrip();
 });
 
 document.getElementById("snap").addEventListener("click", function() {
@@ -865,6 +1066,7 @@ if (photos.length === 4) {
  
 renderFinalStrip();
     document.getElementById("borderCustomizer").style.display = "flex";
+    document.getElementById("stickerPanel").classList.add("visible");
     document.getElementById("snap").style.display = "none";
     document.getElementById("retake").style.display = "inline-block";
        
