@@ -627,28 +627,69 @@ color:black;
 
 
     <div id="stickerPanel" class="sticker-panel">
-        <div class="sticker-tabs">
-            <button type="button" class="sticker-tab active" data-sticker-tab="characters">CELESTE</button>
-        </div>
-        <div class="sticker-library" id="stickerLibrary">
-            <button type="button" class="sticker-choice" data-sticker="sen">
-                <img src="sen.png" alt="Black hoodie character sticker">
-                <span>SEN</span>
-            </button>
-            <button type="button" class="sticker-choice" data-sticker="diogo">
-                <img src="diogo.png" alt="Green shirt character sticker">
-                <span>DIOGO</span>
-            </button>
-        </div>
-        <div class="sticker-tools">
-            <button type="button" id="stickerSmaller">− SIZE</button>
-            <button type="button" id="stickerLarger">+ SIZE</button>
-            <button type="button" id="stickerRotate">ROTATE</button>
-            <button type="button" id="stickerDelete">REMOVE</button>
-        </div>
-        <div id="stickerHint">Choose a character, then drag it around your photo strip. Stickers are included in your download.</div>
+       <div class="sticker-tabs">
+    <button type="button" class="sticker-tab active" data-sticker-tab="characters">CELESTE</button>
+    <button type="button" class="sticker-tab" data-sticker-tab="doodles">DOODLES</button>
+</div>
+
+<div class="sticker-library" id="stickerLibrary">
+
+    <!-- CELESTE -->
+    <div class="sticker-category active" data-sticker-category="characters">
+        <button type="button" class="sticker-choice" data-sticker="sen">
+            <img src="sen.png" alt="Black hoodie character sticker">
+            <span>SEN</span>
+        </button>
+
+        <button type="button" class="sticker-choice" data-sticker="diogo">
+            <img src="diogo.png" alt="Green shirt character sticker">
+            <span>DIOGO</span>
+        </button>
     </div>
 
+    <!-- DOODLES -->
+    <div class="sticker-category" data-sticker-category="doodles">
+        <button type="button" class="sticker-choice" data-sticker="heart-outline">
+            <img src="heart-outline.png" alt="Heart">
+            <span>HEART</span>
+        </button>
+
+        <button type="button" class="sticker-choice" data-sticker="heart-filled">
+            <img src="heart-filled.png" alt="Filled heart">
+            <span>LOVE</span>
+        </button>
+
+        <button type="button" class="sticker-choice" data-sticker="question-mark">
+            <img src="question-mark.png" alt="Question mark">
+            <span>QUESTION</span>
+        </button>
+
+        <button type="button" class="sticker-choice" data-sticker="exclamation">
+            <img src="exclamation.png" alt="Exclamation mark">
+            <span>WOW</span>
+        </button>
+
+        <button type="button" class="sticker-choice" data-sticker="comic-burst">
+            <img src="comic-burst.png" alt="Comic burst">
+            <span>BURST</span>
+        </button>
+
+        <button type="button" class="sticker-choice" data-sticker="star-sketch">
+            <img src="star-sketch.png" alt="Sketch star">
+            <span>STAR</span>
+        </button>
+    </div>
+
+</div>
+
+<div class="sticker-tools">
+    <button type="button" id="stickerSmaller">− SIZE</button>
+    <button type="button" id="stickerLarger">+ SIZE</button>
+    <button type="button" id="stickerRotate">ROTATE</button>
+    <button type="button" id="stickerDelete">REMOVE</button>
+</div>
+
+<div id="stickerHint">Choose a sticker, then drag it around your photo strip. Stickers are included in your download.</div>
     <button id="download">DOWNLOAD</button>
     <button id="retake" style="display:none;">RETAKE</button>
 </div>
